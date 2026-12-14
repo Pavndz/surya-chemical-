@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { BRANDS, CATEGORIES } from '../data/products';
+import { BRANDS } from '../data/products';
+import { useStore } from '../context/StoreContext';
 
 const BRAND_MAP = Object.fromEntries(BRANDS.map((b) => [b.name, b]));
 
 export default function ProductCatalogue() {
+  const { categories: CATEGORIES } = useStore();
   const [searchParams] = useSearchParams();
   const initialBrand = searchParams.get('brand') || 'All';
 

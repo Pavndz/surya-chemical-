@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { StoreProvider } from './context/StoreContext';
 import IntroLoader from './components/IntroLoader';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -8,6 +9,7 @@ import AboutPage from './pages/AboutPage';
 import SolutionsPage from './pages/SolutionsPage';
 import SciencePage from './pages/SciencePage';
 import ContactPage from './pages/ContactPage';
+import AdminPage from './pages/AdminPage';
 
 function ScrollAndRevealHandler() {
   const { pathname } = useLocation();
@@ -37,20 +39,23 @@ function ScrollAndRevealHandler() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <IntroLoader />
-      <ScrollAndRevealHandler />
-      <Navbar />
-      <main id="top" className="page-transition">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/solutions" element={<SolutionsPage />} />
-          <Route path="/science" element={<SciencePage />} />
-          <Route path="/contact" element={<ContactPage />} />
-        </Routes>
-      </main>
-      <Footer />
-    </BrowserRouter>
+    <StoreProvider>
+      <BrowserRouter>
+        <IntroLoader />
+        <ScrollAndRevealHandler />
+        <Navbar />
+        <main id="top" className="page-transition">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/solutions" element={<SolutionsPage />} />
+            <Route path="/science" element={<SciencePage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/admin" element={<AdminPage />} />
+          </Routes>
+        </main>
+        <Footer />
+      </BrowserRouter>
+    </StoreProvider>
   );
 }

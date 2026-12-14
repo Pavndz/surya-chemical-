@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
+import { useStore } from '../context/StoreContext';
 
 export default function Footer() {
+  const { settings } = useStore();
   return (
     <footer className="footer">
       <div className="container">
@@ -23,6 +25,7 @@ export default function Footer() {
               <li><Link to="/solutions">Our Solutions</Link></li>
               <li><Link to="/science">Science &amp; R&amp;D</Link></li>
               <li><Link to="/contact">Contact</Link></li>
+              <li><Link to="/admin">Admin Panel</Link></li>
             </ul>
           </div>
 
@@ -30,10 +33,10 @@ export default function Footer() {
             <h4>Leadership</h4>
             <ul>
               <li>
-                <strong>Mr. Rajendra Singh Chauhan</strong>
+                <strong>{settings.leader1}</strong>
               </li>
               <li>
-                <strong>Abhishek Singh Chauhan</strong>
+                <strong>{settings.leader2}</strong>
               </li>
             </ul>
           </div>
@@ -41,10 +44,10 @@ export default function Footer() {
           <div>
             <h4>Contact Details</h4>
             <ul>
-              <li>Plot No. 19, FH Sector, Govindpura Industrial Area, Bhopal 462023</li>
-              <li><a href="tel:+918839698058">+91 88396 98058</a></li>
-              <li><a href="tel:+919303136088">+91 93031 36088</a></li>
-              <li><a href="mailto:Suryalabsofficial@gmail.com">Suryalabsofficial@gmail.com</a></li>
+              <li>{settings.address}</li>
+              <li><a href={`tel:${settings.phone1.replace(/\s+/g, '')}`}>{settings.phone1}</a></li>
+              <li><a href={`tel:${settings.phone2.replace(/\s+/g, '')}`}>{settings.phone2}</a></li>
+              <li><a href={`mailto:${settings.email}`}>{settings.email}</a></li>
             </ul>
           </div>
         </div>

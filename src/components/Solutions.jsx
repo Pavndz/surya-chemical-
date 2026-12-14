@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useStore } from '../context/StoreContext';
 
 const FILTERS = [
   { id: 'all', label: 'All Divisions' },
@@ -7,46 +8,8 @@ const FILTERS = [
   { id: 'b2b', label: 'Institutional & B2B' },
 ];
 
-const DIVISIONS = [
-  {
-    id: 'home-hygiene',
-    category: 'home',
-    image: '/assets/home-hygiene.jpg',
-    tag: 'Home & Surface',
-    title: 'Home Hygiene & Surface Care',
-    desc: 'High-efficacy disinfectants, multi-surface cleaners, and fabric care liquids engineered for spotless, fresh living spaces.',
-    meta: ['Surface & floor sanitizers', 'Kitchen & glass care', 'Botanical freshness'],
-  },
-  {
-    id: 'personal-care',
-    category: 'personal',
-    image: '/assets/products-care.jpg',
-    tag: 'Personal Wellness',
-    title: 'Skin & Personal Care',
-    desc: 'pH-balanced cleansers, moisturizing liquid hand washes, and gentle daily formulations crafted for everyday skin comfort.',
-    meta: ['pH-balanced bases', 'Gentle hydration', 'Refined fragrances'],
-  },
-  {
-    id: 'institutional-care',
-    category: 'b2b',
-    image: '/assets/institutional-care.jpg',
-    tag: 'Commercial Grade',
-    title: 'Institutional & Hospitality',
-    desc: 'Concentrated hygiene systems tailored for hospitals, corporate offices, campuses, and hospitality partners.',
-    meta: ['High-dilution efficiency', '5L to 50L bulk packs', 'Reliable dispatch'],
-  },
-  {
-    id: 'private-label',
-    category: 'b2b',
-    image: '/assets/private-label.jpg',
-    tag: 'Custom R&D',
-    title: 'Contract & Private Label',
-    desc: 'End-to-end bespoke formulation, stability testing, and turnkey manufacturing for emerging and established brands.',
-    meta: ['Custom formula R&D', 'Batch documentation', 'Flexible MOQ'],
-  },
-];
-
 export default function Solutions() {
+  const { services: DIVISIONS } = useStore();
   const [activeFilter, setActiveFilter] = useState('all');
 
   const visible =

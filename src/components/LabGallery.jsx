@@ -1,25 +1,7 @@
-const LAB_ITEMS = [
-  {
-    image: '/assets/lab-glassware.jpg',
-    tag: 'Precision Glassware',
-    title: 'Volumetric & Formulation Bench',
-    desc: 'Borosilicate Erlenmeyer flasks, graduated cylinders, and calibrated pipettes used for exact active-ingredient dosing.',
-  },
-  {
-    image: '/assets/lab-testing.jpg',
-    tag: 'Analytical Testing',
-    title: 'Quality & pH Verification',
-    desc: 'Micropipette racks, test tubes, petri dishes, and analytical meters verify purity, viscosity, and stability.',
-  },
-  {
-    image: '/assets/pg-lifestyle.jpg',
-    tag: 'Everyday Performance',
-    title: 'Built for Modern Homes',
-    desc: 'Every lab-tested batch translates into brighter fabrics, spotless surfaces, and gentle everyday hygiene.',
-  },
-];
+import { useStore } from '../context/StoreContext';
 
 export default function LabGallery() {
+  const { gallery: LAB_ITEMS } = useStore();
   return (
     <section className="section-pad">
       <div className="container">
@@ -37,7 +19,7 @@ export default function LabGallery() {
 
         <div className="lab-gallery-grid">
           {LAB_ITEMS.map((item) => (
-            <article className="lab-photo-card reveal" key={item.title}>
+            <article className="lab-photo-card reveal visible" key={item.id || item.title}>
               <div className="lab-photo-media">
                 <img src={item.image} alt={item.title} />
               </div>

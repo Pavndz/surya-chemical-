@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { useStore } from '../context/StoreContext';
 
 export default function Contact() {
+  const { addInquiry, settings } = useStore();
   const [form, setForm] = useState({
     name: '',
     phone: '',
@@ -24,10 +26,11 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    addInquiry(form);
     const subject = encodeURIComponent(`Surya Labs Inquiry: ${form.interest} — ${form.name.trim()}`);
     const body = encodeURIComponent(buildBody());
-    setStatusMessage('Opening your email client to send this inquiry to Suryalabsofficial@gmail.com...');
-    window.location.href = `mailto:Suryalabsofficial@gmail.com?subject=${subject}&body=${body}`;
+    setStatusMessage(`Inquiry saved & opening your email client for ${settings.email}...`);
+    window.location.href = `mailto:${settings.email}?subject=${subject}&body=${body}`;
   };
 
   const handleWhatsApp = () => {
@@ -35,6 +38,7 @@ export default function Contact() {
       setStatusMessage('Please fill in your Name, Phone Number, and Message before sending via WhatsApp.');
       return;
     }
+    addInquiry(form);
     const text = encodeURIComponent(`Hello Surya Labs,\n\n${buildBody()}`);
     window.open(`https://wa.me/919303136088?text=${text}`, '_blank', 'noopener,noreferrer');
   };

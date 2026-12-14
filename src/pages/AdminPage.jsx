@@ -1,0 +1,774 @@
+import { useState } from 'react';
+import { BRANDS } from '../data/products';
+import { useStore } from '../context/StoreContext';
+
+const ADMIN_PASSCODE = 'surya2026';
+
+export default function AdminPage() {
+  const {
+    categories,
+    inquiries,
+    settings,
+    services,
+    gallery,
+    addProduct,
+    deleteProduct,
+    resetCatalog,
+    updateInquiryStatus,
+    deleteInquiry,
+    updateSettings,
+    addService,
+    deleteService,
+    resetServices,
+    addGalleryItem,
+    deleteGalleryItem,
+    resetGallery,
+  } = useStore();
+
+  const [authed, setAuthed] = useState(() => sessionStorage.getItem('surya_admin_auth') === '1');
+  const [passcode, setPasscode] = useState('');
+  const [authError, setAuthError] = useState('');
+  const [activeTab, setActiveTab] = useState('inquiries');
+
+  // Product form state
+  const [prodForm, setProdForm] = useState({
+    categoryId: '01',
+    sno: '',
+    name: '',
+    brand: BRANDS[0].name,
+  });
+  const [prodSearch, setProdSearch] = useState('');
+  const [prodNotice, setProdNotice] = useState('');
+
+  // Service form state
+  const [srvForm, setSrvForm] = useState({
+    category: 'home',
+    tag: '',
+    title: '',
+    desc: '',
+    metaText: '',
+    image: '/assets/home-hygiene.jpg',
+  });
+  const [srvNotice, setSrvNotice] = useState('');
+
+  // Gallery form state
+  const [galForm, setGalForm] = useState({
+    tag: '',
+    title: '',
+    desc: '',
+    image: '/assets/lab-glassware.jpg',
+  });
+  const [galNotice, setGalNotice] = useState('');
+
+  // Settings form state
+  const [settingsForm, setSettingsForm] = useState(settings);
+  const [settingsSaved, setSettingsSaved] = useState(false);
+
+  const totalProducts = categories.reduce((sum, c) => sum + c.items.length, 0);
+  const newInquiriesCount = inquiries.filter((i) => i.status === 'New').length;
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+    if (passcode.trim() === ADMIN_PASSCODE) {
+      sessionStorage.setItem('surya_admin_auth', '1');
+      setAuthed(true);
+      setAuthError('');
+    } else {
+      setAuthError('Invalid passcode. Please use surya2026');
+    }
+  };
+
+  const handleLogout = () => {
+    sessionStorage.removeItem('surya_admin_auth');
+    setAuthed(false);
+    setPasscode('');
+  };
+
+  const handleAddProduct = (e) => {
+    e.preventDefault();
+    if (!prodForm.sno.trim() || !prodForm.name.trim()) return;
+    addProduct(prodForm.categoryId, prodForm);
+    setProdNotice(`Added "${prodForm.name.trim()}" (#${prodForm.sno.trim()}) to catalog.`);
+    setProdForm((prev) => ({ ...prev, sno: '', name: '' }));
+    setTimeout(() => setProdNotice(''), 3500);
+  };
+
+  const handleSaveSettings = (e) => {
+    e.preventDefault();
+    updateSettings(settingsForm);
+    setSettingsSaved(true);
+    setTimeout(() => setSettingsSaved(false), 3000);
+  };
+
+  const handleAddService = (e) => {
+    e.preventDefault();
+    if (!srvForm.title.trim() || !srvForm.tag.trim()) return;
+    addService(srvForm);
+    setSrvNotice(`Added service "${srvForm.title.trim()}".`);
+    setSrvForm({
+      category: 'home',
+      tag: '',
+      title: '',
+      desc: '',
+      metaText: '',
+      image: '/assets/home-hygiene.jpg',
+    });
+    setTimeout(() => setSrvNotice(''), 3500);
+  };
+
+  const handleAddGallery = (e) => {
+    e.preventDefault();
+    if (!galForm.title.trim() || !galForm.tag.trim()) return;
+    addGalleryItem(galForm);
+    setGalNotice(`Added "${galForm.title.trim()}" to Gallery.`);
+    setGalForm({
+      tag: '',
+      title: '',
+      desc: '',
+      image: '/assets/lab-glassware.jpg',
+    });
+    setTimeout(() => setGalNotice(''), 3500);
+  };
+
+  const handleGalleryFileUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setGalForm((g) => ({ ...g, image: reader.result }));
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  if (!authed) {
+    return (
+      <section className="section-pad" style={{ minHeight: '86vh', display: 'flex', alignItems: 'center' }}>
+        <div className="container" style={{ maxWidth: '480px' }}>
+          <div className="admin-login-card reveal visible">
+            <span className="kicker">Surya Labs Console</span>
+            <h1 className="display-heading" style={{ fontSize: '2.1rem', marginBottom: '10px' }}>
+              Admin <span className="serif">Portal</span>
+            </h1>
+            <p className="lead-copy" style={{ fontSize: '0.95rem', marginBottom: '26px' }}>
+              Manage your 85-product catalog, review incoming client inquiries, and update Bhopal
+              office details.
+            </p>
+
+            <form onSubmit={handleLogin}>
+              <div className="field">
+                <label htmlFor="adminPass">Admin Passcode</label>
+                <input
+                  id="adminPass"
+                  type="password"
+                  value={passcode}
+                  onChange={(e) => setPasscode(e.target.value)}
+                  placeholder="Enter passcode (surya2026)"
+                  required
+                />
+              </div>
+              {authError && <p className="admin-error">{authError}</p>}
+              <button type="submit" className="pill-btn pill-btn-primary" style={{ width: '100%', justifyContent: 'center', marginTop: '8px' }}>
+                Unlock Admin Panel
+              </button>
+            </form>
+
+            <p className="admin-hint">
+              Demo passcode: <code>surya2026</code>
+            </p>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  const normalizedProdSearch = prodSearch.trim().toLowerCase();
+  const flatProducts = categories.flatMap((cat) =>
+    cat.items
+      .filter(
+        (item) =>
+          !normalizedProdSearch ||
+          item.name.toLowerCase().includes(normalizedProdSearch) ||
+          item.brand.toLowerCase().includes(normalizedProdSearch) ||
+          item.sno.includes(normalizedProdSearch) ||
+          cat.title.toLowerCase().includes(normalizedProdSearch)
+      )
+      .map((item) => ({ ...item, categoryId: cat.id, categoryTitle: cat.title }))
+  );
+
+  return (
+    <>
+      <section className="page-banner" style={{ paddingBottom: '48px' }}>
+        <div className="container admin-banner-row">
+          <div>
+            <span className="kicker">Surya Labs Management</span>
+            <h1 className="display-heading">
+              Admin <span className="serif">Dashboard</span>
+            </h1>
+          </div>
+          <button type="button" onClick={handleLogout} className="pill-btn pill-btn-outline pill-btn-sm">
+            Lock / Logout
+          </button>
+        </div>
+      </section>
+
+      <section className="section-pad" style={{ paddingTop: '48px' }}>
+        <div className="container">
+          {/* KPI Summary Cards */}
+          <div className="admin-kpi-grid">
+            <div className="pg-stat-box">
+              <strong>{totalProducts}</strong>
+              <span>Active Products</span>
+            </div>
+            <div className="pg-stat-box">
+              <strong>{categories.length}</strong>
+              <span>Product Categories</span>
+            </div>
+            <div className="pg-stat-box">
+              <strong>{BRANDS.length}</strong>
+              <span>Surya Brands</span>
+            </div>
+            <div className="pg-stat-box">
+              <strong>{inquiries.length}</strong>
+              <span>Inquiries ({newInquiriesCount} New)</span>
+            </div>
+          </div>
+
+          {/* Admin Tabs */}
+          <div className="admin-tabs">
+            <button
+              type="button"
+              className={`filter-tab${activeTab === 'inquiries' ? ' active' : ''}`}
+              onClick={() => setActiveTab('inquiries')}
+            >
+              Inquiries ({inquiries.length})
+            </button>
+            <button
+              type="button"
+              className={`filter-tab${activeTab === 'products' ? ' active' : ''}`}
+              onClick={() => setActiveTab('products')}
+            >
+              Products ({totalProducts})
+            </button>
+            <button
+              type="button"
+              className={`filter-tab${activeTab === 'services' ? ' active' : ''}`}
+              onClick={() => setActiveTab('services')}
+            >
+              Services ({services.length})
+            </button>
+            <button
+              type="button"
+              className={`filter-tab${activeTab === 'gallery' ? ' active' : ''}`}
+              onClick={() => setActiveTab('gallery')}
+            >
+              Gallery ({gallery.length})
+            </button>
+            <button
+              type="button"
+              className={`filter-tab${activeTab === 'settings' ? ' active' : ''}`}
+              onClick={() => setActiveTab('settings')}
+            >
+              Site Settings
+            </button>
+          </div>
+
+          {/* TAB 1: INQUIRIES */}
+          {activeTab === 'inquiries' && (
+            <div className="admin-panel-card">
+              <div className="admin-card-head">
+                <div>
+                  <h3>Client &amp; Distributor Inquiries</h3>
+                  <p>New submissions from the Contact page appear here automatically.</p>
+                </div>
+              </div>
+
+              {inquiries.length === 0 ? (
+                <p style={{ color: 'var(--text-muted)', padding: '24px 0' }}>
+                  No inquiries yet. Submit a test inquiry from the Contact page!
+                </p>
+              ) : (
+                <div className="admin-inquiry-list">
+                  {inquiries.map((inq) => (
+                    <div className="admin-inquiry-row" key={inq.id}>
+                      <div className="admin-inquiry-main">
+                        <div className="admin-inquiry-top">
+                          <strong>{inq.name}</strong>
+                          <span className={`admin-status-pill status-${inq.status.toLowerCase()}`}>
+                            {inq.status}
+                          </span>
+                          <span className="admin-date">{inq.createdAt}</span>
+                        </div>
+                        <div className="admin-inquiry-meta">
+                          <span>{inq.phone}</span>
+                          {inq.email && <span>• {inq.email}</span>}
+                          <span>• {inq.interest}</span>
+                        </div>
+                        <p className="admin-inquiry-msg">{inq.message}</p>
+                      </div>
+
+                      <div className="admin-inquiry-actions">
+                        <select
+                          aria-label={`Status for ${inq.name}`}
+                          value={inq.status}
+                          onChange={(e) => updateInquiryStatus(inq.id, e.target.value)}
+                          className="admin-mini-select"
+                        >
+                          <option value="New">New</option>
+                          <option value="Contacted">Contacted</option>
+                          <option value="Resolved">Resolved</option>
+                        </select>
+                        <a
+                          href={`https://wa.me/${inq.phone.replace(/[^0-9]/g, '')}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="pill-btn pill-btn-outline pill-btn-sm"
+                        >
+                          WhatsApp
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => deleteInquiry(inq.id)}
+                          className="admin-delete-btn"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* TAB 2: PRODUCTS */}
+          {activeTab === 'products' && (
+            <div className="admin-products-layout">
+              <div className="admin-panel-card">
+                <div className="admin-card-head">
+                  <div>
+                    <h3>Add New Product</h3>
+                    <p>Instantly publishes to the live Solutions catalog.</p>
+                  </div>
+                  <button type="button" onClick={resetCatalog} className="pill-btn pill-btn-outline pill-btn-sm">
+                    Reset Default 85
+                  </button>
+                </div>
+
+                <form onSubmit={handleAddProduct} className="admin-add-grid">
+                  <div className="field">
+                    <label htmlFor="prodCat">Category</label>
+                    <select
+                      id="prodCat"
+                      value={prodForm.categoryId}
+                      onChange={(e) => setProdForm((p) => ({ ...p, categoryId: e.target.value }))}
+                    >
+                      {categories.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.id} — {c.title}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label htmlFor="prodBrand">Brand</label>
+                    <select
+                      id="prodBrand"
+                      value={prodForm.brand}
+                      onChange={(e) => setProdForm((p) => ({ ...p, brand: e.target.value }))}
+                    >
+                      {BRANDS.map((b) => (
+                        <option key={b.name} value={b.name}>
+                          {b.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label htmlFor="prodSno">S.No. *</label>
+                    <input
+                      id="prodSno"
+                      type="text"
+                      placeholder="e.g. 086"
+                      value={prodForm.sno}
+                      onChange={(e) => setProdForm((p) => ({ ...p, sno: e.target.value }))}
+                      required
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="prodName">Product Name *</label>
+                    <input
+                      id="prodName"
+                      type="text"
+                      placeholder="e.g. Herbal Floor Disinfectant"
+                      value={prodForm.name}
+                      onChange={(e) => setProdForm((p) => ({ ...p, name: e.target.value }))}
+                      required
+                    />
+                  </div>
+                  <div className="field full" style={{ marginBottom: 0 }}>
+                    <button type="submit" className="pill-btn pill-btn-primary pill-btn-sm">
+                      + Add Product to Catalog
+                    </button>
+                  </div>
+                </form>
+                {prodNotice && <div className="status-banner">{prodNotice}</div>}
+              </div>
+
+              <div className="admin-panel-card">
+                <div className="admin-card-head">
+                  <h3>All Products ({flatProducts.length})</h3>
+                  <input
+                    type="search"
+                    className="catalogue-search"
+                    style={{ maxWidth: '300px' }}
+                    placeholder="Filter products..."
+                    value={prodSearch}
+                    onChange={(e) => setProdSearch(e.target.value)}
+                  />
+                </div>
+
+                <div className="admin-table-wrap">
+                  {flatProducts.map((item) => (
+                    <div className="admin-product-row" key={`${item.categoryId}-${item.sno}-${item.name}`}>
+                      <span className="item-sno">{item.sno}</span>
+                      <div>
+                        <strong className="item-name">{item.name}</strong>
+                        <span className="admin-sub-meta">
+                          {item.categoryId} {item.categoryTitle} • {item.brand}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => deleteProduct(item.categoryId, item.sno)}
+                        className="admin-delete-btn"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* TAB 3: SERVICES */}
+          {activeTab === 'services' && (
+            <div className="admin-products-layout">
+              <div className="admin-panel-card">
+                <div className="admin-card-head">
+                  <div>
+                    <h3>Add New Service / Division</h3>
+                    <p>Publishes directly to the Solutions section on Home &amp; Solutions pages.</p>
+                  </div>
+                  <button type="button" onClick={resetServices} className="pill-btn pill-btn-outline pill-btn-sm">
+                    Reset Default Services
+                  </button>
+                </div>
+
+                <form onSubmit={handleAddService} className="admin-add-grid">
+                  <div className="field">
+                    <label htmlFor="srvTitle">Service Title *</label>
+                    <input
+                      id="srvTitle"
+                      type="text"
+                      placeholder="e.g. Custom Bulk Formulations"
+                      value={srvForm.title}
+                      onChange={(e) => setSrvForm((s) => ({ ...s, title: e.target.value }))}
+                      required
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="srvTag">Badge Tag *</label>
+                    <input
+                      id="srvTag"
+                      type="text"
+                      placeholder="e.g. Industrial R&D"
+                      value={srvForm.tag}
+                      onChange={(e) => setSrvForm((s) => ({ ...s, tag: e.target.value }))}
+                      required
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="srvCat">Division Filter</label>
+                    <select
+                      id="srvCat"
+                      value={srvForm.category}
+                      onChange={(e) => setSrvForm((s) => ({ ...s, category: e.target.value }))}
+                    >
+                      <option value="home">Home &amp; Hygiene</option>
+                      <option value="personal">Personal Care</option>
+                      <option value="b2b">Institutional &amp; B2B</option>
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label htmlFor="srvImg">Service Photo</label>
+                    <select
+                      id="srvImg"
+                      value={srvForm.image}
+                      onChange={(e) => setSrvForm((s) => ({ ...s, image: e.target.value }))}
+                    >
+                      <option value="/assets/home-hygiene.jpg">Home Hygiene</option>
+                      <option value="/assets/products-care.jpg">Personal Care</option>
+                      <option value="/assets/institutional-care.jpg">Institutional Care</option>
+                      <option value="/assets/private-label.jpg">Private Label R&amp;D</option>
+                      <option value="/assets/cat-laundry.jpg">Laundry &amp; Fabric</option>
+                      <option value="/assets/cat-auto-care.jpg">Automotive Care</option>
+                      <option value="/assets/cat-chemicals-lab.jpg">Chemicals Lab</option>
+                    </select>
+                  </div>
+                  <div className="field full">
+                    <label htmlFor="srvMeta">Key Highlights (comma separated)</label>
+                    <input
+                      id="srvMeta"
+                      type="text"
+                      placeholder="e.g. Custom R&D, Bulk 50L supply, ISO quality"
+                      value={srvForm.metaText}
+                      onChange={(e) => setSrvForm((s) => ({ ...s, metaText: e.target.value }))}
+                    />
+                  </div>
+                  <div className="field full">
+                    <label htmlFor="srvDesc">Description *</label>
+                    <textarea
+                      id="srvDesc"
+                      rows="2"
+                      placeholder="Describe this service..."
+                      value={srvForm.desc}
+                      onChange={(e) => setSrvForm((s) => ({ ...s, desc: e.target.value }))}
+                      required
+                    />
+                  </div>
+                  <div className="field full" style={{ marginBottom: 0 }}>
+                    <button type="submit" className="pill-btn pill-btn-primary pill-btn-sm">
+                      + Add Service
+                    </button>
+                  </div>
+                </form>
+                {srvNotice && <div className="status-banner">{srvNotice}</div>}
+              </div>
+
+              <div className="admin-panel-card">
+                <div className="admin-card-head">
+                  <h3>Active Services ({services.length})</h3>
+                </div>
+                <div className="admin-inquiry-list">
+                  {services.map((srv) => (
+                    <div className="admin-inquiry-row" key={srv.id}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+                        <img
+                          src={srv.image}
+                          alt={srv.title}
+                          style={{ width: '72px', height: '52px', objectFit: 'cover', borderRadius: '10px' }}
+                        />
+                        <div>
+                          <strong>{srv.title}</strong>
+                          <span className="admin-sub-meta">
+                            {srv.tag} • {srv.category.toUpperCase()}
+                          </span>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => deleteService(srv.id)}
+                        className="admin-delete-btn"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* TAB 4: GALLERY */}
+          {activeTab === 'gallery' && (
+            <div className="admin-products-layout">
+              <div className="admin-panel-card">
+                <div className="admin-card-head">
+                  <div>
+                    <h3>Add Laboratory / Product Gallery Photo</h3>
+                    <p>Upload a photo from your device or choose from existing assets.</p>
+                  </div>
+                  <button type="button" onClick={resetGallery} className="pill-btn pill-btn-outline pill-btn-sm">
+                    Reset Default Gallery
+                  </button>
+                </div>
+
+                <form onSubmit={handleAddGallery} className="admin-add-grid">
+                  <div className="field">
+                    <label htmlFor="galTitle">Photo Title *</label>
+                    <input
+                      id="galTitle"
+                      type="text"
+                      placeholder="e.g. Quality Testing Bench"
+                      value={galForm.title}
+                      onChange={(e) => setGalForm((g) => ({ ...g, title: e.target.value }))}
+                      required
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="galTag">Category Tag *</label>
+                    <input
+                      id="galTag"
+                      type="text"
+                      placeholder="e.g. Lab Equipment"
+                      value={galForm.tag}
+                      onChange={(e) => setGalForm((g) => ({ ...g, tag: e.target.value }))}
+                      required
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="galSelect">Select Asset Photo</label>
+                    <select
+                      id="galSelect"
+                      value={galForm.image.startsWith('data:') ? '' : galForm.image}
+                      onChange={(e) => setGalForm((g) => ({ ...g, image: e.target.value }))}
+                    >
+                      <option value="/assets/lab-glassware.jpg">Lab Glassware</option>
+                      <option value="/assets/lab-testing.jpg">Analytical Testing</option>
+                      <option value="/assets/pg-lifestyle.jpg">Home Lifestyle</option>
+                      <option value="/assets/cat-chemicals-lab.jpg">Specialty Chemicals Lab</option>
+                      <option value="/assets/cat-laundry.jpg">Laundry &amp; Fabric Care</option>
+                      <option value="/assets/cat-auto-care.jpg">Automotive Care</option>
+                      <option value="/assets/facility.jpg">Manufacturing Facility</option>
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label htmlFor="galUpload">Or Upload Photo from Device</label>
+                    <input
+                      id="galUpload"
+                      type="file"
+                      accept="image/*"
+                      onChange={handleGalleryFileUpload}
+                    />
+                  </div>
+                  <div className="field full">
+                    <label htmlFor="galDesc">Caption / Description *</label>
+                    <textarea
+                      id="galDesc"
+                      rows="2"
+                      placeholder="Describe what this photo shows..."
+                      value={galForm.desc}
+                      onChange={(e) => setGalForm((g) => ({ ...g, desc: e.target.value }))}
+                      required
+                    />
+                  </div>
+                  <div className="field full" style={{ marginBottom: 0 }}>
+                    <button type="submit" className="pill-btn pill-btn-primary pill-btn-sm">
+                      + Add to Gallery
+                    </button>
+                  </div>
+                </form>
+                {galNotice && <div className="status-banner">{galNotice}</div>}
+              </div>
+
+              <div className="admin-panel-card">
+                <div className="admin-card-head">
+                  <h3>Gallery Items ({gallery.length})</h3>
+                </div>
+                <div className="admin-gallery-grid">
+                  {gallery.map((item) => (
+                    <div className="admin-gallery-item" key={item.id}>
+                      <img src={item.image} alt={item.title} />
+                      <div className="admin-gallery-body">
+                        <span className="admin-sub-meta">{item.tag}</span>
+                        <strong>{item.title}</strong>
+                        <button
+                          type="button"
+                          onClick={() => deleteGalleryItem(item.id)}
+                          className="admin-delete-btn"
+                          style={{ marginTop: '8px', width: 'fit-content' }}
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* TAB 5: SITE SETTINGS */}
+          {activeTab === 'settings' && (
+            <div className="admin-panel-card">
+              <div className="admin-card-head">
+                <div>
+                  <h3>Contact &amp; Leadership Settings</h3>
+                  <p>Updates reflect across Leadership, Contact, and Footer.</p>
+                </div>
+              </div>
+
+              <form onSubmit={handleSaveSettings} className="form-grid">
+                <div className="field">
+                  <label htmlFor="setLeader1">Leader 1</label>
+                  <input
+                    id="setLeader1"
+                    type="text"
+                    value={settingsForm.leader1}
+                    onChange={(e) => setSettingsForm((s) => ({ ...s, leader1: e.target.value }))}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="setLeader2">Leader 2</label>
+                  <input
+                    id="setLeader2"
+                    type="text"
+                    value={settingsForm.leader2}
+                    onChange={(e) => setSettingsForm((s) => ({ ...s, leader2: e.target.value }))}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="setPhone1">Phone 1</label>
+                  <input
+                    id="setPhone1"
+                    type="text"
+                    value={settingsForm.phone1}
+                    onChange={(e) => setSettingsForm((s) => ({ ...s, phone1: e.target.value }))}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="setPhone2">Phone 2</label>
+                  <input
+                    id="setPhone2"
+                    type="text"
+                    value={settingsForm.phone2}
+                    onChange={(e) => setSettingsForm((s) => ({ ...s, phone2: e.target.value }))}
+                  />
+                </div>
+                <div className="field full">
+                  <label htmlFor="setEmail">Official Email</label>
+                  <input
+                    id="setEmail"
+                    type="email"
+                    value={settingsForm.email}
+                    onChange={(e) => setSettingsForm((s) => ({ ...s, email: e.target.value }))}
+                  />
+                </div>
+                <div className="field full">
+                  <label htmlFor="setAddress">Facility Address</label>
+                  <textarea
+                    id="setAddress"
+                    rows="2"
+                    value={settingsForm.address}
+                    onChange={(e) => setSettingsForm((s) => ({ ...s, address: e.target.value }))}
+                  />
+                </div>
+                <div className="field full">
+                  <button type="submit" className="pill-btn pill-btn-primary">
+                    Save Website Settings
+                  </button>
+                </div>
+              </form>
+              {settingsSaved && (
+                <div className="status-banner">Settings saved and updated across the website!</div>
+              )}
+            </div>
+          )}
+        </div>
+      </section>
+    </>
+  );
+}

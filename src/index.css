@@ -662,7 +662,7 @@ button {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 88px 0 76px;
+  padding: 56px 0 64px;
 }
 
 .hero-inner {
@@ -670,7 +670,8 @@ button {
 }
 
 .hero-logo-badge {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
   align-items: center;
   padding: 12px 24px;
   border-radius: 18px;
@@ -679,7 +680,7 @@ button {
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(184, 139, 50, 0.42);
   box-shadow: 0 16px 38px rgba(15, 36, 29, 0.32), 0 0 28px rgba(184, 139, 50, 0.16);
-  margin-bottom: 24px;
+  margin-bottom: 22px;
   animation: fadeSlideUp 0.65s var(--ease) 0.15s both;
   transition: transform 0.4s var(--spring), box-shadow 0.35s ease;
 }
@@ -2506,6 +2507,10 @@ button {
   .hero-editorial {
     padding-top: 68px;
     min-height: auto;
+  }
+
+  .hero-logo-badge {
+    display: none;
   }
 
   .hero-bottom-bar,

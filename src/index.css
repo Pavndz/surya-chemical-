@@ -817,8 +817,8 @@ button {
 .purpose-split {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
-  gap: 72px;
-  align-items: start;
+  gap: 64px;
+  align-items: center;
   margin-bottom: 60px;
 }
 
@@ -1820,7 +1820,7 @@ button {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
   gap: 48px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .contact-panel,
@@ -2416,7 +2416,7 @@ button {
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   main#top,
   .footer,
   body.sidebar-expanded main#top,

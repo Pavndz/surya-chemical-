@@ -1,6 +1,8 @@
 import Contact from '../components/Contact';
+import { useStore } from '../context/StoreContext';
 
 export default function ContactPage() {
+  const { settings } = useStore();
   return (
     <>
       <section className="page-banner">
@@ -10,8 +12,8 @@ export default function ContactPage() {
             Connect with our <span className="serif">Bhopal</span> team.
           </h1>
           <p className="lead-copy">
-            Visit us at Plot No. 19, FH Sector, Govindpura Industrial Area, Bhopal 462023, or send
-            an inquiry directly via Email or WhatsApp.
+            Visit our facility at {settings.address}, or send a direct business inquiry via Email
+            or WhatsApp.
           </p>
         </div>
       </section>

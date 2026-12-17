@@ -55,25 +55,22 @@ export default function Contact() {
           <div className="contact-list">
             <div className="contact-row">
               <span className="contact-label">Facility Address</span>
-              <div className="contact-value">
-                Plot No. 19, FH Sector, Govindpura Industrial Area,
-                <br />
-                Bhopal, Madhya Pradesh 462023
-              </div>
+              <div className="contact-value">{settings.address}</div>
             </div>
 
             <div className="contact-row">
               <span className="contact-label">Phone Numbers</span>
               <div className="contact-value">
-                <a href="tel:+918839698058">+91 88396 98058</a> &nbsp;•&nbsp;{' '}
-                <a href="tel:+919303136088">+91 93031 36088</a>
+                <a href={`tel:${settings.phone1.replace(/\s+/g, '')}`}>{settings.phone1}</a>{' '}
+                &nbsp;•&nbsp;{' '}
+                <a href={`tel:${settings.phone2.replace(/\s+/g, '')}`}>{settings.phone2}</a>
               </div>
             </div>
 
             <div className="contact-row">
               <span className="contact-label">Official Email</span>
               <div className="contact-value">
-                <a href="mailto:Suryalabsofficial@gmail.com">Suryalabsofficial@gmail.com</a>
+                <a href={`mailto:${settings.email}`}>{settings.email}</a>
               </div>
             </div>
           </div>
@@ -90,7 +87,7 @@ export default function Contact() {
 
         <div className="inquiry-panel reveal">
           <h3>Send a Business Inquiry</h3>
-          <p>Share your requirements and our Sales &amp; Marketing team will respond promptly.</p>
+          <p>Share your requirements and our Bhopal team will respond promptly with details.</p>
 
           <form onSubmit={handleSubmit}>
             <div className="form-grid">

@@ -15,7 +15,11 @@ export default function HomePage() {
           <div className="reveal">
             <span className="kicker">Our Commitment</span>
             <h2 className="display-heading">
-              Everyday care backed by <span className="serif" style={{ color: '#93c5fd' }}>Surya Group</span> trust.
+              Everyday care backed by{' '}
+              <span className="serif" style={{ color: '#a7f3d0', WebkitTextFillColor: '#a7f3d0' }}>
+                Surya Group
+              </span>{' '}
+              trust.
             </h2>
             <p className="lead-copy">
               Operating under the legacy of Surya Group (Since 1986), Surya Labs delivers

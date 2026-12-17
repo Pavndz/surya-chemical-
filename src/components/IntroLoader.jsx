@@ -24,7 +24,7 @@ export default function IntroLoader() {
         <div className="intro-line">
           <span className="intro-line-fill" />
         </div>
-        <p className="intro-tagline">Science-Led Care • Bhopal</p>
+        <p className="intro-tagline">Precision Formulations • Under Surya Group</p>
       </div>
     </div>
   );

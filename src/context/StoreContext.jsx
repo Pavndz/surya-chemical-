@@ -196,6 +196,27 @@ export function StoreProvider({ children }) {
     setCategories(DEFAULT_CATEGORIES);
   };
 
+  const updateCategoryImage = (categoryId, image) => {
+    setCategories((prev) =>
+      prev.map((cat) => (cat.id === categoryId ? { ...cat, image } : cat))
+    );
+  };
+
+  const updateProductImage = (categoryId, sno, image) => {
+    setCategories((prev) =>
+      prev.map((cat) =>
+        cat.id === categoryId
+          ? {
+              ...cat,
+              items: cat.items.map((item) =>
+                item.sno === sno ? { ...item, image } : item
+              ),
+            }
+          : cat
+      )
+    );
+  };
+
   const addInquiry = (inquiry) => {
     const entry = {
       ...inquiry,
@@ -242,6 +263,12 @@ export function StoreProvider({ children }) {
     setServices((prev) => prev.filter((s) => s.id !== id));
   };
 
+  const updateServiceImage = (id, image) => {
+    setServices((prev) =>
+      prev.map((s) => (s.id === id ? { ...s, image } : s))
+    );
+  };
+
   const resetServices = () => setServices(DEFAULT_SERVICES);
 
   const addGalleryItem = (item) => {
@@ -274,12 +301,15 @@ export function StoreProvider({ children }) {
         addProduct,
         deleteProduct,
         resetCatalog,
+        updateCategoryImage,
+        updateProductImage,
         addInquiry,
         updateInquiryStatus,
         deleteInquiry,
         updateSettings,
         addService,
         deleteService,
+        updateServiceImage,
         resetServices,
         addGalleryItem,
         deleteGalleryItem,

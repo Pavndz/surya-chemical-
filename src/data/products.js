@@ -1,11 +1,11 @@
 export const BRANDS = [
-  { name: 'Surya Hygiene', color: '#003da5', bg: '#e8f0fe', desc: 'Everyday home, surface & personal hygiene essentials' },
-  { name: 'Surya Luxury', color: '#7e22ce', bg: '#f3e8ff', desc: 'Premium fragrances, bath salts & skin/hair care' },
-  { name: 'Surya Hygiene Professional', color: '#15803d', bg: '#dcfce7', desc: 'Concentrated S1–S9 institutional & hospitality systems' },
-  { name: 'H2O Chlore', color: '#0e7490', bg: '#cffafe', desc: 'Water treatment & swimming pool sanitation chemicals' },
-  { name: 'Surya Public Health', color: '#c2410c', bg: '#ffedd5', desc: 'Public health, larvicidal & pest control formulations' },
-  { name: 'Surya Essentials', color: '#b45309', bg: '#fef3c7', desc: 'Pure natural & traditional household essentials' },
-  { name: 'Surya Labs', color: '#be123c', bg: '#ffe4e6', desc: 'Industrial, laboratory & specialty raw chemicals' },
+  { name: 'Surya Hygiene', color: '#003da5', bg: '#e8f0fe', desc: 'Everyday home, surface, and personal hygiene essentials.' },
+  { name: 'Surya Luxury', color: '#7e22ce', bg: '#f3e8ff', desc: 'Fine fragrances, mineral bath salts, and personal care formulations.' },
+  { name: 'Surya Hygiene Professional', color: '#15803d', bg: '#dcfce7', desc: 'Concentrated S1–S9 institutional and hospitality cleaning systems.' },
+  { name: 'H2O Chlore', color: '#0e7490', bg: '#cffafe', desc: 'Water treatment and swimming pool sanitation chemicals.' },
+  { name: 'Surya Public Health', color: '#c2410c', bg: '#ffedd5', desc: 'Public health, larvicidal, and vector-control formulations.' },
+  { name: 'Surya Essentials', color: '#b45309', bg: '#fef3c7', desc: 'Pure natural and traditional household care essentials.' },
+  { name: 'Surya Labs', color: '#be123c', bg: '#ffe4e6', desc: 'Industrial, laboratory, and specialty chemical formulations.' },
 ];
 
 export const CATEGORIES = [

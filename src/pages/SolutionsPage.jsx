@@ -24,8 +24,8 @@ export default function SolutionsPage() {
           <span className="kicker">Custom &amp; Bulk Supply</span>
           <h2 className="display-heading">Looking for distributorship or private label?</h2>
           <p className="lead-copy" style={{ margin: '16px auto 32px' }}>
-            Reach out directly to our Sales &amp; Marketing team for product catalogues, samples, and
-            pricing.
+            Connect directly with our Bhopal team for product catalogues, formulation samples, and
+            commercial pricing.
           </p>
           <Link to="/contact" className="pill-btn pill-btn-primary">
             Request Product Catalogue

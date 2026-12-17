@@ -1,4 +1,11 @@
+import { useStore } from '../context/StoreContext';
+
 export default function Leadership() {
+  const { settings } = useStore();
+  const phone1Href = `tel:${settings.phone1.replace(/\s+/g, '')}`;
+  const phone2Href = `tel:${settings.phone2.replace(/\s+/g, '')}`;
+  const waNumber = settings.phone2.replace(/[^0-9]/g, '');
+
   return (
     <section className="section-pad" id="leadership">
       <div className="container">
@@ -8,8 +15,8 @@ export default function Leadership() {
             Guided by <span className="serif">hands-on</span> stewardship.
           </h2>
           <p className="lead-copy" style={{ marginTop: '16px' }}>
-            Surya Labs pairs experienced operational governance with dedicated sales and market
-            development—giving partners direct, responsive communication.
+            Surya Labs combines experienced operational governance with dedicated commercial
+            execution—giving our distributors and institutional partners direct accountability.
           </p>
         </div>
 
@@ -19,21 +26,21 @@ export default function Leadership() {
               <div className="leader-top">
                 <div className="leader-monogram">RC</div>
                 <div>
-                  <h3>Mr. Rajendra Singh Chauhan</h3>
+                  <h3>{settings.leader1}</h3>
                 </div>
               </div>
               <p style={{ marginTop: '22px' }}>
                 Guiding Surya Labs with experienced operational stewardship, manufacturing
-                standards in Govindpura Industrial Area, and long-term quality governance across all
-                product lines.
+                standards at Govindpura Industrial Area, and long-term quality governance across
+                every product line.
               </p>
             </div>
             <div className="leader-actions">
-              <a href="tel:+918839698058" className="pill-btn pill-btn-outline pill-btn-sm">
-                Call +91 88396 98058
+              <a href={phone1Href} className="pill-btn pill-btn-outline pill-btn-sm">
+                Call {settings.phone1}
               </a>
               <a
-                href="mailto:Suryalabsofficial@gmail.com"
+                href={`mailto:${settings.email}`}
                 className="pill-btn pill-btn-outline pill-btn-sm"
               >
                 Email Office
@@ -46,25 +53,26 @@ export default function Leadership() {
               <div className="leader-top">
                 <div className="leader-monogram">AC</div>
                 <div>
-                  <h3>Abhishek Singh Chauhan</h3>
+                  <h3>{settings.leader2}</h3>
                 </div>
               </div>
               <p style={{ marginTop: '22px' }}>
-                Driving distributor partnerships, institutional supply, private-label inquiries,
-                and brand expansion for Surya Labs across regional and national markets.
+                Driving distributor partnerships, institutional bulk supply, private-label
+                inquiries, and market expansion for Surya Labs across regional and national
+                channels.
               </p>
             </div>
             <div className="leader-actions">
-              <a href="tel:+919303136088" className="pill-btn pill-btn-primary pill-btn-sm">
-                Call +91 93031 36088
+              <a href={phone2Href} className="pill-btn pill-btn-primary pill-btn-sm">
+                Call {settings.phone2}
               </a>
               <a
-                href="https://wa.me/919303136088?text=Hello%20Surya%20Labs%2C%20I%20would%20like%20to%20inquire%20about%20your%20products."
+                href={`https://wa.me/${waNumber}?text=Hello%20Surya%20Labs%2C%20I%20would%20like%20to%20inquire%20about%20your%20products.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="pill-btn pill-btn-outline pill-btn-sm"
               >
-                WhatsApp Sales
+                Connect on WhatsApp
               </a>
             </div>
           </article>

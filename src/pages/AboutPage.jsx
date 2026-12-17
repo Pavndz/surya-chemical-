@@ -27,8 +27,8 @@ export default function AboutPage() {
               <h3>Under Surya Group</h3>
               <p>
                 <strong>Surya Labs</strong> operates under <strong>Surya Group</strong> (Since 1986)
-                as a trusted enterprise • Hygiene, Personal Care &amp; Specialty Formulation
-                Manufacturing.
+                as a dedicated formulation and manufacturing enterprise specializing in Hygiene,
+                Personal Care, Water Treatment, and Specialty Chemicals.
               </p>
             </div>
           </div>

@@ -14,11 +14,14 @@ export default function AdminPage() {
     addProduct,
     deleteProduct,
     resetCatalog,
+    updateCategoryImage,
+    updateProductImage,
     updateInquiryStatus,
     deleteInquiry,
     updateSettings,
     addService,
     deleteService,
+    updateServiceImage,
     resetServices,
     addGalleryItem,
     deleteGalleryItem,
@@ -38,6 +41,7 @@ export default function AdminPage() {
     brand: BRANDS[0].name,
   });
   const [prodSearch, setProdSearch] = useState('');
+  const [prodCatFilter, setProdCatFilter] = useState('All');
   const [prodNotice, setProdNotice] = useState('');
 
   // Service form state
@@ -142,6 +146,60 @@ export default function AdminPage() {
     reader.readAsDataURL(file);
   };
 
+  const handleServiceFileUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setSrvForm((s) => ({ ...s, image: reader.result }));
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleCategoryFileUpload = (categoryId, e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        updateCategoryImage(categoryId, reader.result);
+        setProdNotice(`Updated photo for Category ${categoryId}.`);
+        setTimeout(() => setProdNotice(''), 3500);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleProductFileUpload = (categoryId, sno, e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        updateProductImage(categoryId, sno, reader.result);
+        setProdNotice(`Updated photo for Product #${sno}.`);
+        setTimeout(() => setProdNotice(''), 3500);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleExistingServiceFileUpload = (serviceId, e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        updateServiceImage(serviceId, reader.result);
+        setSrvNotice('Updated service photo.');
+        setTimeout(() => setSrvNotice(''), 3500);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
   if (!authed) {
     return (
       <section className="section-pad" style={{ minHeight: '86vh', display: 'flex', alignItems: 'center' }}>
@@ -184,18 +242,21 @@ export default function AdminPage() {
   }
 
   const normalizedProdSearch = prodSearch.trim().toLowerCase();
-  const flatProducts = categories.flatMap((cat) =>
-    cat.items
-      .filter(
+  const groupedAdminCategories = categories
+    .filter((cat) => prodCatFilter === 'All' || cat.id === prodCatFilter)
+    .map((cat) => ({
+      ...cat,
+      items: cat.items.filter(
         (item) =>
           !normalizedProdSearch ||
           item.name.toLowerCase().includes(normalizedProdSearch) ||
           item.brand.toLowerCase().includes(normalizedProdSearch) ||
           item.sno.includes(normalizedProdSearch) ||
           cat.title.toLowerCase().includes(normalizedProdSearch)
-      )
-      .map((item) => ({ ...item, categoryId: cat.id, categoryTitle: cat.title }))
-  );
+      ),
+    }))
+    .filter((cat) => cat.items.length > 0);
+  const filteredTotalCount = groupedAdminCategories.reduce((s, c) => s + c.items.length, 0);
 
   return (
     <>
@@ -418,34 +479,96 @@ export default function AdminPage() {
 
               <div className="admin-panel-card">
                 <div className="admin-card-head">
-                  <h3>All Products ({flatProducts.length})</h3>
-                  <input
-                    type="search"
-                    className="catalogue-search"
-                    style={{ maxWidth: '300px' }}
-                    placeholder="Filter products..."
-                    value={prodSearch}
-                    onChange={(e) => setProdSearch(e.target.value)}
-                  />
+                  <h3>Products by Category ({filteredTotalCount})</h3>
+                  <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', flex: 1, justifyContent: 'flex-end' }}>
+                    <select
+                      className="catalogue-select"
+                      style={{ maxWidth: '240px' }}
+                      value={prodCatFilter}
+                      onChange={(e) => setProdCatFilter(e.target.value)}
+                      aria-label="Filter admin products by category"
+                    >
+                      <option value="All">All 14 Categories</option>
+                      {categories.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.id} — {c.title}
+                        </option>
+                      ))}
+                    </select>
+                    <input
+                      type="search"
+                      className="catalogue-search"
+                      style={{ maxWidth: '260px' }}
+                      placeholder="Search products..."
+                      value={prodSearch}
+                      onChange={(e) => setProdSearch(e.target.value)}
+                    />
+                  </div>
                 </div>
 
                 <div className="admin-table-wrap">
-                  {flatProducts.map((item) => (
-                    <div className="admin-product-row" key={`${item.categoryId}-${item.sno}-${item.name}`}>
-                      <span className="item-sno">{item.sno}</span>
-                      <div>
-                        <strong className="item-name">{item.name}</strong>
-                        <span className="admin-sub-meta">
-                          {item.categoryId} {item.categoryTitle} • {item.brand}
-                        </span>
+                  {groupedAdminCategories.map((cat) => (
+                    <div className="admin-category-box" key={cat.id}>
+                      <div style={{ background: 'linear-gradient(135deg, #0f241d 0%, #184436 100%)', color: '#ffffff', padding: '10px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                          {cat.image && (
+                            <img
+                              src={cat.image}
+                              alt={cat.title}
+                              style={{ width: '38px', height: '28px', objectFit: 'cover', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.25)' }}
+                            />
+                          )}
+                          <strong style={{ fontSize: '0.9rem' }}>{cat.id} — {cat.title}</strong>
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                          <label style={{ fontSize: '0.75rem', padding: '4px 10px', borderRadius: '999px', background: 'rgba(255,255,255,0.16)', cursor: 'pointer' }}>
+                            Change Photo
+                            <input
+                              type="file"
+                              accept="image/*"
+                              style={{ display: 'none' }}
+                              onChange={(e) => handleCategoryFileUpload(cat.id, e)}
+                            />
+                          </label>
+                          <span style={{ fontSize: '0.76rem', opacity: 0.85 }}>{cat.items.length} items</span>
+                        </div>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => deleteProduct(item.categoryId, item.sno)}
-                        className="admin-delete-btn"
-                      >
-                        Remove
-                      </button>
+                      {cat.items.map((item) => (
+                        <div className="admin-product-row" key={`${cat.id}-${item.sno}-${item.name}`}>
+                          <span className="item-sno">{item.sno}</span>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                            {item.image && (
+                              <img
+                                src={item.image}
+                                alt={item.name}
+                                style={{ width: '40px', height: '40px', objectFit: 'cover', borderRadius: '8px', border: '1px solid var(--hairline)', flexShrink: 0 }}
+                              />
+                            )}
+                            <div>
+                              <strong className="item-name">{item.name}</strong>
+                              <span className="admin-sub-meta">{item.brand}</span>
+                            </div>
+                          </div>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <label className="pill-btn pill-btn-outline pill-btn-sm" style={{ padding: '6px 12px', fontSize: '0.76rem', cursor: 'pointer' }}>
+                              {item.image ? 'Change Photo' : '+ Photo'}
+                              <input
+                                type="file"
+                                accept="image/*"
+                                style={{ display: 'none' }}
+                                onChange={(e) => handleProductFileUpload(cat.id, item.sno, e)}
+                              />
+                            </label>
+                            <button
+                              type="button"
+                              onClick={() => deleteProduct(cat.id, item.sno)}
+                              className="admin-delete-btn"
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   ))}
                 </div>
@@ -503,10 +626,10 @@ export default function AdminPage() {
                     </select>
                   </div>
                   <div className="field">
-                    <label htmlFor="srvImg">Service Photo</label>
+                    <label htmlFor="srvImg">Select Asset Photo</label>
                     <select
                       id="srvImg"
-                      value={srvForm.image}
+                      value={srvForm.image.startsWith('data:') ? '' : srvForm.image}
                       onChange={(e) => setSrvForm((s) => ({ ...s, image: e.target.value }))}
                     >
                       <option value="/assets/home-hygiene.jpg">Home Hygiene</option>
@@ -517,6 +640,23 @@ export default function AdminPage() {
                       <option value="/assets/cat-auto-care.jpg">Automotive Care</option>
                       <option value="/assets/cat-chemicals-lab.jpg">Chemicals Lab</option>
                     </select>
+                  </div>
+                  <div className="field">
+                    <label htmlFor="srvUpload">Or Upload Photo from Device</label>
+                    <input
+                      id="srvUpload"
+                      type="file"
+                      accept="image/*"
+                      onChange={handleServiceFileUpload}
+                    />
+                  </div>
+                  <div className="field full" style={{ flexDirection: 'row', alignItems: 'center', gap: '14px' }}>
+                    <img
+                      src={srvForm.image}
+                      alt="Service preview"
+                      style={{ width: '96px', height: '64px', objectFit: 'cover', borderRadius: '10px', border: '1px solid var(--hairline)' }}
+                    />
+                    <span className="admin-sub-meta">Selected service photo preview</span>
                   </div>
                   <div className="field full">
                     <label htmlFor="srvMeta">Key Highlights (comma separated)</label>
@@ -568,13 +708,24 @@ export default function AdminPage() {
                           </span>
                         </div>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => deleteService(srv.id)}
-                        className="admin-delete-btn"
-                      >
-                        Remove
-                      </button>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <label className="pill-btn pill-btn-outline pill-btn-sm" style={{ cursor: 'pointer' }}>
+                          Change Photo
+                          <input
+                            type="file"
+                            accept="image/*"
+                            style={{ display: 'none' }}
+                            onChange={(e) => handleExistingServiceFileUpload(srv.id, e)}
+                          />
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() => deleteService(srv.id)}
+                          className="admin-delete-btn"
+                        >
+                          Remove
+                        </button>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -643,6 +794,14 @@ export default function AdminPage() {
                       accept="image/*"
                       onChange={handleGalleryFileUpload}
                     />
+                  </div>
+                  <div className="field full" style={{ flexDirection: 'row', alignItems: 'center', gap: '14px' }}>
+                    <img
+                      src={galForm.image}
+                      alt="Gallery preview"
+                      style={{ width: '96px', height: '64px', objectFit: 'cover', borderRadius: '10px', border: '1px solid var(--hairline)' }}
+                    />
+                    <span className="admin-sub-meta">Selected gallery photo preview</span>
                   </div>
                   <div className="field full">
                     <label htmlFor="galDesc">Caption / Description *</label>

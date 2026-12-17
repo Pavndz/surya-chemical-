@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useStore } from '../context/StoreContext';
 
 export default function Navbar() {
+  const { categories } = useStore();
+  const totalProducts = categories.reduce((sum, c) => sum + c.items.length, 0);
   const [expanded, setExpanded] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -48,7 +51,8 @@ export default function Navbar() {
 
         <div className="v11-header">
           <Link to="/" className="v11-brand-pill" onClick={closeAll}>
-            <img src="/assets/logo.png" alt="Surya Labs" />
+            <span className="v11-brand-mini" aria-hidden="true">SL</span>
+            <img src="/assets/logo.png" alt="Surya Labs" className="v11-brand-full" />
           </Link>
           <button
             type="button"
@@ -91,7 +95,7 @@ export default function Navbar() {
                     <rect x="14" y="14" width="7" height="7" rx="1.5" />
                   </svg>
                 </span>
-                <span className="v11-label">Solutions (85)</span>
+                <span className="v11-label">Solutions ({totalProducts})</span>
               </NavLink>
               <button
                 type="button"

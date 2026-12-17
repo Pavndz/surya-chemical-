@@ -1010,84 +1010,161 @@ button {
 
 .story-card {
   position: relative;
-  border-radius: 22px;
+  border-radius: 24px;
   overflow: hidden;
-  border: 1px solid var(--hairline);
-  box-shadow: 0 18px 44px rgba(9, 30, 58, 0.1);
-  aspect-ratio: 16 / 11;
+  background: linear-gradient(165deg, rgba(15, 36, 29, 0.94) 0%, rgba(23, 54, 44, 0.92) 100%);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(167, 243, 208, 0.18);
+  box-shadow: 0 20px 50px rgba(15, 36, 29, 0.16);
   display: flex;
-  align-items: flex-end;
-  transition: transform 0.4s var(--spring);
+  flex-direction: column;
+  transition: transform 0.4s var(--spring), box-shadow 0.35s ease, border-color 0.3s ease;
+}
+
+.story-card-animated {
+  animation: fadeSlideUp 0.42s var(--ease) both;
 }
 
 .story-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-5px);
+  border-color: rgba(167, 243, 208, 0.42);
+  box-shadow: 0 26px 56px rgba(15, 36, 29, 0.24);
 }
 
-.story-card img {
-  position: absolute;
-  inset: 0;
+.story-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--bg-stone);
+}
+
+.story-card-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.85s var(--ease);
+  transition: transform 0.65s var(--ease);
 }
 
-.story-card:hover img {
-  transform: scale(1.06);
+.story-card:hover .story-card-media img {
+  transform: scale(1.05);
 }
 
-.story-card-scrim {
+.story-num {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(9, 30, 58, 0.06) 25%,
-    rgba(9, 30, 58, 0.88) 100%
-  );
-}
-
-.story-card-content {
-  position: relative;
-  z-index: 2;
-  padding: 34px;
+  top: 14px;
+  right: 16px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   color: #ffffff;
-  width: 100%;
+  background: rgba(15, 36, 29, 0.65);
+  backdrop-filter: blur(10px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .story-tag {
+  position: absolute;
+  top: 14px;
+  left: 16px;
   display: inline-block;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px);
-  margin-bottom: 12px;
+  background: rgba(15, 36, 29, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #a7f3d0;
+  backdrop-filter: blur(10px);
+}
+
+.story-card-content {
+  padding: 24px 26px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  color: #ffffff;
 }
 
 .story-card-content h3 {
-  font-size: 1.55rem;
+  font-size: 1.38rem;
   font-weight: 600;
   letter-spacing: -0.02em;
+  color: #ffffff;
   margin-bottom: 8px;
 }
 
+.story-accent-bar {
+  width: 34px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #6ee7b7, #fde68a);
+  margin-bottom: 12px;
+  transition: width 0.4s var(--ease);
+}
+
+.story-card:hover .story-accent-bar {
+  width: 72px;
+}
+
 .story-card-content p {
-  font-size: 0.93rem;
-  color: rgba(255, 255, 255, 0.86);
-  max-width: 480px;
-  margin-bottom: 14px;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 18px;
+  line-height: 1.65;
+}
+
+.story-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .story-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
+  gap: 6px 14px;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.story-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.78);
+  font-weight: 600;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.3s var(--spring);
+}
+
+.story-explore-btn span {
+  transition: transform 0.3s var(--spring);
+}
+
+.story-card:hover .story-explore-btn {
+  background: var(--accent-gradient);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.story-card:hover .story-explore-btn span {
+  transform: translateX(4px);
 }
 
 /* ==========================================================================
@@ -1100,23 +1177,24 @@ button {
 }
 
 .pg-brand-tile {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-  border-radius: 20px;
+  background: linear-gradient(165deg, rgba(15, 36, 29, 0.94) 0%, rgba(23, 54, 44, 0.88) 100%);
+  border: 1px solid rgba(167, 243, 208, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 42px rgba(15, 36, 29, 0.14);
+  border-radius: 22px;
   padding: 26px 24px;
-  backdrop-filter: blur(20px);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
-  transition: transform 0.35s var(--spring), border-color 0.3s ease, background-color 0.3s ease;
+  transition: transform 0.4s var(--spring), border-color 0.3s ease, box-shadow 0.35s ease;
 }
 
 .pg-brand-tile:hover {
   transform: translateY(-6px);
-  background: var(--glass-bg-hover);
-  border-color: var(--accent);
+  border-color: rgba(167, 243, 208, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 24px 52px rgba(15, 36, 29, 0.22);
 }
 
 .pg-brand-pill {
@@ -1130,14 +1208,20 @@ button {
 
 .pg-brand-tile p {
   font-size: 0.9rem;
-  color: var(--text-secondary);
-  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.58;
 }
 
 .pg-brand-link {
   font-size: 0.84rem;
   font-weight: 600;
-  color: var(--accent);
+  color: #a7f3d0;
+  transition: transform 0.3s var(--spring), color 0.25s ease;
+}
+
+.pg-brand-tile:hover .pg-brand-link {
+  transform: translateX(4px);
+  color: #fde68a;
 }
 
 .catalogue-header {
@@ -1436,24 +1520,26 @@ button {
 }
 
 .lab-photo-card {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-  border-radius: 22px;
+  background: linear-gradient(165deg, rgba(15, 36, 29, 0.94) 0%, rgba(23, 54, 44, 0.9) 100%);
+  border: 1px solid rgba(167, 243, 208, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 20px 48px rgba(15, 36, 29, 0.16);
+  border-radius: 24px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  backdrop-filter: blur(20px);
-  transition: transform 0.4s var(--spring), border-color 0.3s ease, background-color 0.3s ease;
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  transition: transform 0.4s var(--spring), border-color 0.3s ease, box-shadow 0.35s ease;
 }
 
 .lab-photo-card:hover {
   transform: translateY(-6px);
-  background: var(--glass-bg-hover);
-  border-color: rgba(2, 132, 199, 0.35);
+  border-color: rgba(167, 243, 208, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 26px 56px rgba(15, 36, 29, 0.24);
 }
 
 .lab-photo-media {
+  position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
 }
@@ -1462,27 +1548,49 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.7s var(--ease);
+  transition: transform 0.65s var(--ease);
 }
 
 .lab-photo-card:hover .lab-photo-media img {
   transform: scale(1.06);
 }
 
+.lab-photo-tag {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(15, 36, 29, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #a7f3d0;
+  backdrop-filter: blur(10px);
+}
+
 .lab-photo-body {
   padding: 24px 26px 28px;
+  color: #ffffff;
 }
 
 .lab-photo-body h3 {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin: 6px 0 8px;
+  font-size: 1.24rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.lab-photo-card:hover .story-accent-bar {
+  width: 72px;
 }
 
 .lab-photo-body p {
   font-size: 0.92rem;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.82);
   line-height: 1.65;
 }
 

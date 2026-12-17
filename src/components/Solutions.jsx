@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 
 const FILTERS = [
@@ -42,19 +43,33 @@ export default function Solutions() {
           </div>
         </div>
 
-        <div className="editorial-grid">
-          {visible.map((item) => (
-            <article className="story-card reveal visible" key={item.id}>
-              <img src={item.image} alt={item.title} />
-              <div className="story-card-scrim" />
-              <div className="story-card-content">
+        <div className="editorial-grid" key={activeFilter}>
+          {visible.map((item, idx) => (
+            <article
+              className="story-card story-card-animated"
+              style={{ animationDelay: `${idx * 0.04}s` }}
+              key={item.id}
+            >
+              <div className="story-card-media">
+                <img src={item.image} alt={item.title} />
                 <span className="story-tag">{item.tag}</span>
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
-                <div className="story-meta">
-                  {item.meta.map((m) => (
-                    <span key={m}>• {m}</span>
-                  ))}
+                <span className="story-num">0{idx + 1}</span>
+              </div>
+              <div className="story-card-content">
+                <div>
+                  <h3>{item.title}</h3>
+                  <div className="story-accent-bar" />
+                  <p>{item.desc}</p>
+                </div>
+                <div className="story-card-footer">
+                  <div className="story-meta">
+                    {item.meta.map((m) => (
+                      <span key={m}>• {m}</span>
+                    ))}
+                  </div>
+                  <Link to="/solutions#catalogue" className="story-explore-btn">
+                    Explore <span>→</span>
+                  </Link>
                 </div>
               </div>
             </article>

@@ -18,16 +18,19 @@ export default function LabGallery() {
         </div>
 
         <div className="lab-gallery-grid">
-          {LAB_ITEMS.map((item) => (
-            <article className="lab-photo-card reveal visible" key={item.id || item.title}>
+          {LAB_ITEMS.map((item, idx) => (
+            <article
+              className="lab-photo-card reveal visible"
+              style={{ animationDelay: `${idx * 0.08}s` }}
+              key={item.id || item.title}
+            >
               <div className="lab-photo-media">
                 <img src={item.image} alt={item.title} />
+                <span className="lab-photo-tag">{item.tag}</span>
               </div>
               <div className="lab-photo-body">
-                <span className="story-tag" style={{ background: 'var(--accent-tint)', color: 'var(--accent)' }}>
-                  {item.tag}
-                </span>
                 <h3>{item.title}</h3>
+                <div className="story-accent-bar" />
                 <p>{item.desc}</p>
               </div>
             </article>

@@ -45,6 +45,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -2507,6 +2508,16 @@ button {
   .hero-editorial {
     padding-top: 68px;
     min-height: auto;
+  }
+
+  .hero-content-wrap {
+    padding: 38px 0 48px;
+  }
+
+  .hero-bottom-bar {
+    margin-top: 36px;
+    padding: 18px 20px;
+    gap: 16px;
   }
 
   .hero-logo-badge {

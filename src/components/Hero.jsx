@@ -26,26 +26,42 @@ export default function Hero() {
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % HERO_REEL.length);
-    }, 6000);
+    }, 5500);
     return () => clearInterval(timer);
   }, []);
 
   return (
-    <section className="hero-editorial-arch">
-      <div className="hero-blueprint-grid" aria-hidden="true" />
-      <div className="container hero-arch-grid">
-        <div className="hero-arch-copy reveal visible">
-          <div className="hero-tag-row">
+    <section className="hero-fullbleed">
+      {/* Full-Bleed Slow-Motion Laboratory Video Reel */}
+      <div className="hero-fullbleed-bg">
+        {HERO_REEL.map((slide, idx) => (
+          <img
+            key={slide.src}
+            src={slide.src}
+            alt={slide.alt}
+            className={`hero-reel-slide${idx === activeSlide ? ' is-active' : ''}`}
+          />
+        ))}
+        <div className="hero-fullbleed-scrim" />
+      </div>
+
+      <div className="container hero-fullbleed-content">
+        <div className="hero-fullbleed-inner reveal visible">
+          <div className="hero-tag-row hero-tag-glass">
             <span className="hero-pulse-dot" />
             <span>Govindpura Industrial Area • Bhopal 462023</span>
           </div>
 
-          <h1 className="hero-arch-title">
-            Crafted by <span className="serif">science</span>, <br />
-            trusted in every <span className="hero-underline">home</span>.
+          <h1 className="hero-arch-title" style={{ color: '#ffffff' }}>
+            Crafted by{' '}
+            <span className="serif" style={{ color: '#5eead4', WebkitTextFillColor: '#5eead4' }}>
+              science
+            </span>
+            , <br />
+            trusted in every <span className="hero-underline-light">home</span>.
           </h1>
 
-          <p className="hero-arch-sub">
+          <p className="hero-arch-sub" style={{ color: 'rgba(255, 255, 255, 0.88)' }}>
             From our laboratory and manufacturing hub in Bhopal, Surya Labs formulates 85+
             batch-verified hygiene, personal care, water treatment, and institutional solutions
             under the legacy of <strong>Surya Group (Since 1986)</strong>.
@@ -55,45 +71,28 @@ export default function Hero() {
             <Link to="/solutions" className="pill-btn pill-btn-primary">
               Explore 85 Formulations →
             </Link>
-            <Link to="/contact" className="pill-btn pill-btn-outline">
+            <Link to="/contact" className="hero-ghost-dark-btn">
               Business &amp; Bulk Inquiry
             </Link>
           </div>
-
-          <div className="hero-metric-strip">
-            <div>
-              <strong>85+</strong>
-              <span>Formulations</span>
-            </div>
-            <div>
-              <strong>14</strong>
-              <span>Categories</span>
-            </div>
-            <div>
-              <strong>07</strong>
-              <span>Specialized Brands</span>
-            </div>
-            <div>
-              <strong>1986</strong>
-              <span>Surya Group Legacy</span>
-            </div>
-          </div>
         </div>
 
-        <div className="hero-arch-visual reveal visible">
-          <div className="hero-arch-frame">
-            {HERO_REEL.map((slide, idx) => (
-              <img
-                key={slide.src}
-                src={slide.src}
-                alt={slide.alt}
-                className={`hero-reel-slide${idx === activeSlide ? ' is-active' : ''}`}
-              />
-            ))}
-            <div className="hero-arch-caption">
-              <span>Live Lab Showcase</span>
-              <strong>Batch-Tested Purity &amp; Stability</strong>
-            </div>
+        <div className="hero-metric-strip hero-metric-glass reveal visible">
+          <div>
+            <strong>85+</strong>
+            <span>Formulations</span>
+          </div>
+          <div>
+            <strong>14</strong>
+            <span>Categories</span>
+          </div>
+          <div>
+            <strong>07</strong>
+            <span>Specialized Brands</span>
+          </div>
+          <div>
+            <strong>1986</strong>
+            <span>Surya Group Legacy</span>
           </div>
         </div>
       </div>

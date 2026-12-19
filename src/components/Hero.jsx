@@ -1,12 +1,4 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-
-const HERO_REEL = [
-  { src: '/assets/hero-lab.jpg', alt: 'Surya Labs sunlit formulation laboratory' },
-  { src: '/assets/lab-glassware.jpg', alt: 'Precision borosilicate laboratory glassware' },
-  { src: '/assets/lab-testing.jpg', alt: 'Analytical quality and pH testing bench' },
-  { src: '/assets/facility.jpg', alt: 'Surya Labs manufacturing facility in Bhopal' },
-];
 
 const MARQUEE_ITEMS = [
   'Surya Hygiene',
@@ -15,33 +7,26 @@ const MARQUEE_ITEMS = [
   'H2O Chlore',
   'Surya Public Health',
   'Surya Essentials',
-  '85 Formulations • 14 Categories',
+  '85+ Formulations • 14 Categories',
   'Under Surya Group (Since 1986)',
   'Govindpura Industrial Area, Bhopal',
 ];
 
 export default function Hero() {
-  const [activeSlide, setActiveSlide] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % HERO_REEL.length);
-    }, 5500);
-    return () => clearInterval(timer);
-  }, []);
-
   return (
     <section className="hero-fullbleed">
-      {/* Full-Bleed Slow-Motion Laboratory Video Reel */}
+      {/* Full-Bleed HTML5 Laboratory Video */}
       <div className="hero-fullbleed-bg">
-        {HERO_REEL.map((slide, idx) => (
-          <img
-            key={slide.src}
-            src={slide.src}
-            alt={slide.alt}
-            className={`hero-reel-slide${idx === activeSlide ? ' is-active' : ''}`}
-          />
-        ))}
+        <video
+          className="hero-video-bg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/assets/hero-lab.jpg"
+        >
+          <source src="/assets/hero-lab-video.webm" type="video/webm" />
+        </video>
         <div className="hero-fullbleed-scrim" />
       </div>
 

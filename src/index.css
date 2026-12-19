@@ -265,27 +265,81 @@ button {
   gap: 12px;
 }
 
-.corp-mobile-toggle {
-  display: none;
+.three-dot-btn {
+  display: inline-flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 5px;
-  width: 42px;
-  height: 42px;
+  gap: 4px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
+  background: rgba(15, 37, 43, 0.06);
   border: 1px solid var(--hairline);
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.3s var(--spring);
 }
 
-.corp-mobile-toggle span {
-  width: 20px;
-  height: 2px;
+.three-dot-btn span {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
   background: var(--text-primary);
-  border-radius: 2px;
+  transition: transform 0.25s ease, background-color 0.25s ease;
 }
 
-.corp-mobile-drawer {
-  display: none;
+.three-dot-btn:hover,
+.three-dot-btn.is-open {
+  background: var(--accent-gradient);
+  border-color: transparent;
+  transform: scale(1.05);
+}
+
+.three-dot-btn:hover span,
+.three-dot-btn.is-open span {
+  background: #ffffff;
+}
+
+.three-dot-dropdown {
+  max-width: 340px;
+  margin: 12px 0 0 auto;
+  margin-right: max(0px, calc((100% - 1220px) / 2));
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(248, 251, 250, 0.96);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 24px 56px rgba(15, 37, 43, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: fadeSlideUp 0.28s var(--ease);
+}
+
+.three-dot-dropdown a:not(.pill-btn) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.three-dot-dropdown a:not(.pill-btn) span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  opacity: 0.85;
+}
+
+.three-dot-dropdown a:not(.pill-btn):hover,
+.three-dot-dropdown a:not(.pill-btn).active {
+  background: var(--accent-tint);
+  color: var(--accent-dark);
+  transform: translateX(3px);
 }
 
 /* ==========================================================================
@@ -2145,35 +2199,13 @@ button {
     padding: 0 12px;
   }
 
-  .corp-nav-desktop,
-  .corp-nav-actions .pill-btn {
+  .nav-cta-desktop {
     display: none;
   }
 
-  .corp-mobile-toggle {
-    display: flex;
-  }
-
-  .corp-mobile-drawer {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-width: 1220px;
+  .three-dot-dropdown {
+    max-width: 100%;
     margin: 10px auto 0;
-    padding: 20px 24px 26px;
-    border-radius: 24px;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(20px);
-    border: 1px solid var(--hairline);
-    box-shadow: 0 20px 44px rgba(17, 25, 39, 0.14);
-  }
-
-  .corp-mobile-drawer a {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    padding: 8px 0;
-    border-bottom: 1px solid var(--hairline);
   }
 
   .hero-fullbleed {

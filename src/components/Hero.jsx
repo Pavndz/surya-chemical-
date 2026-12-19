@@ -69,10 +69,10 @@ export default function Hero() {
 
           <div className="hero-corp-actions">
             <Link to="/solutions" className="pill-btn pill-btn-primary">
-              Explore 85 Formulations →
+              Explore Our Products →
             </Link>
             <Link to="/contact" className="hero-ghost-dark-btn">
-              Business &amp; Bulk Inquiry
+              Request a Quote
             </Link>
           </div>
         </div>

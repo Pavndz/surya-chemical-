@@ -33,7 +33,7 @@ export default function Navbar() {
 
           <div className="corp-nav-actions">
             <Link to="/solutions" className="sleek-quick-link" onClick={closeAll}>
-              85+ Formulations
+              Our Products
             </Link>
             <Link to="/contact" className="pill-btn pill-btn-primary pill-btn-sm nav-cta-desktop" onClick={closeAll}>
               Partner With Us
@@ -88,11 +88,11 @@ export default function Navbar() {
           </NavLink>
           <NavLink to="/solutions" onClick={closeAll}>
             <span>03</span>
-            <strong>Solutions ({totalProducts} Products)</strong>
+            <strong>Products &amp; Solutions ({totalProducts})</strong>
           </NavLink>
           <NavLink to="/science" onClick={closeAll}>
             <span>04</span>
-            <strong>Science &amp; Lab</strong>
+            <strong>Science &amp; Quality</strong>
           </NavLink>
           <NavLink to="/contact" onClick={closeAll}>
             <span>05</span>

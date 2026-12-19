@@ -21,10 +21,10 @@ export default function Footer() {
             <h4>Pages</h4>
             <ul>
               <li><Link to="/">Home</Link></li>
-              <li><Link to="/about">About &amp; Leadership</Link></li>
-              <li><Link to="/solutions">Our Solutions</Link></li>
-              <li><Link to="/science">Science &amp; R&amp;D</Link></li>
-              <li><Link to="/contact">Contact</Link></li>
+              <li><Link to="/about">About &amp; Surya Group</Link></li>
+              <li><Link to="/solutions">Products &amp; Solutions</Link></li>
+              <li><Link to="/science">Science &amp; Quality</Link></li>
+              <li><Link to="/contact">Contact Us</Link></li>
               <li><Link to="/admin">Admin Panel</Link></li>
             </ul>
           </div>

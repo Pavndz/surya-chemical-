@@ -1024,12 +1024,15 @@ button {
    Brands Grid & 85-Product Catalogue
    ========================================================================== */
 .pg-brands-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 20px;
 }
 
 .pg-brand-tile {
+  flex: 1 1 260px;
+  max-width: 295px;
   background: var(--glass-bg);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -1799,10 +1802,10 @@ button {
    Footer
    ========================================================================== */
 .footer {
-  background: linear-gradient(135deg, #0c1f24 0%, #0f4d47 58%, #0d7a70 100%);
-  color: rgba(255, 255, 255, 0.86);
-  padding: 72px 0 36px;
-  border-top: 2px solid rgba(94, 234, 212, 0.28);
+  background: linear-gradient(180deg, #0b1c21 0%, #0f2b30 100%);
+  color: rgba(255, 255, 255, 0.84);
+  padding: 68px 0 34px;
+  border-top: 2px solid rgba(13, 148, 136, 0.45);
 }
 
 .footer-top {
@@ -2203,9 +2206,13 @@ button {
   }
 
   .editorial-pillars,
-  .pg-brands-grid,
   .admin-kpi-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pg-brand-tile {
+    max-width: none;
+    flex: 1 1 calc(50% - 12px);
   }
 
   .lab-gallery-grid,
@@ -2234,6 +2241,11 @@ button {
 
   .editorial-grid .story-card {
     grid-column: span 12;
+  }
+
+  .pg-brand-tile {
+    flex: 1 1 100%;
+    max-width: none;
   }
 
   .editorial-pillars,

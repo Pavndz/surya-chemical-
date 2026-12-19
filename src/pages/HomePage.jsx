@@ -50,8 +50,8 @@ export default function HomePage() {
       </section>
       <Solutions />
       <BrandsStrip />
-      <LabGallery />
       <ScienceOps />
+      <LabGallery />
     </>
   );
 }

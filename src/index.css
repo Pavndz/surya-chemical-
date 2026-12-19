@@ -220,33 +220,53 @@ button {
 .corp-nav-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 
 .sleek-quick-link {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 18px;
   border-radius: 999px;
-  transition: color 0.2s ease, background-color 0.2s ease;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(15, 37, 43, 0.15);
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.25s var(--spring);
 }
 
 .sleek-quick-link:hover {
   color: var(--accent-dark);
-  background: var(--accent-tint);
+  border-color: var(--accent);
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.corp-nav-actions .pill-btn-sm {
+  height: 40px;
+  padding: 0 20px;
+  font-size: 0.84rem;
+  line-height: 1;
 }
 
 .menu-pill-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 9px 18px;
+  justify-content: center;
+  gap: 9px;
+  height: 40px;
+  padding: 0 18px;
   border-radius: 999px;
   background: var(--bg-ink);
   color: #ffffff;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
   transition: background-color 0.25s ease, transform 0.3s var(--spring);
 }
 

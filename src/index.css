@@ -5,30 +5,30 @@
    ========================================================================== */
 
 :root {
-  --bg-white: #faf8f4;
-  --bg-stone: #f1ede4;
-  --bg-warm: #ffffff;
-  --bg-ink: #111927;
-  --bg-ink-soft: #1a263b;
+  --bg-white: #edf3f1;
+  --bg-stone: #dfe9e6;
+  --bg-warm: rgba(248, 251, 250, 0.82);
+  --bg-ink: #0f252b;
+  --bg-ink-soft: #173740;
 
-  --glass-bg: rgba(255, 255, 255, 0.85);
-  --glass-bg-hover: rgba(255, 255, 255, 0.98);
-  --glass-border: rgba(17, 25, 39, 0.09);
-  --glass-shadow: 0 12px 34px rgba(17, 25, 39, 0.05);
+  --glass-bg: rgba(248, 251, 250, 0.76);
+  --glass-bg-hover: rgba(252, 254, 253, 0.94);
+  --glass-border: rgba(15, 37, 43, 0.1);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 12px 34px rgba(15, 37, 43, 0.06);
 
-  --text-primary: #111927;
-  --text-secondary: #435066;
-  --text-muted: #6f7c91;
+  --text-primary: #0f252b;
+  --text-secondary: #3b555c;
+  --text-muted: #627c84;
 
-  --accent: #c8102e;
-  --accent-dark: #9e0b22;
-  --accent-secondary: #0d9488;
+  --accent: #0f766e;
+  --accent-dark: #0b5a54;
+  --accent-secondary: #c8102e;
   --surya-red: #c8102e;
-  --accent-gradient: linear-gradient(135deg, #c8102e 0%, #e05a2b 100%);
-  --accent-tint: rgba(200, 16, 46, 0.08);
+  --accent-gradient: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+  --accent-tint: rgba(15, 118, 110, 0.1);
 
-  --hairline: rgba(17, 25, 39, 0.09);
-  --hairline-light: rgba(255, 255, 255, 0.16);
+  --hairline: rgba(15, 37, 43, 0.1);
+  --hairline-light: rgba(255, 255, 255, 0.18);
 
   --container: 1260px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -54,7 +54,8 @@ html {
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--text-primary);
-  background: var(--bg-white);
+  background: linear-gradient(160deg, #eff5f3 0%, #e4edea 52%, #d9e5e1 100%);
+  background-attachment: fixed;
   line-height: 1.65;
   overflow-x: hidden;
 }
@@ -188,11 +189,11 @@ button {
   height: 70px;
   padding: 0 14px 0 22px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.84);
+  background: rgba(242, 247, 245, 0.84);
   backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(17, 25, 39, 0.1);
-  box-shadow: 0 12px 34px rgba(17, 25, 39, 0.07);
+  border: 1px solid rgba(15, 37, 43, 0.12);
+  box-shadow: 0 12px 34px rgba(15, 37, 43, 0.08);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -201,8 +202,8 @@ button {
 }
 
 .floating-nav-wrap.is-scrolled .floating-nav {
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 18px 44px rgba(17, 25, 39, 0.11);
+  background: rgba(242, 247, 245, 0.96);
+  box-shadow: 0 18px 44px rgba(15, 37, 43, 0.12);
 }
 
 .corp-brand {
@@ -694,10 +695,12 @@ button {
 .editorial-pillar {
   padding: 28px 24px;
   border-radius: 18px;
-  background: #ffffff;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
-  transition: transform 0.35s var(--spring), box-shadow 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.35s var(--spring), box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
 }
 
 .editorial-pillar:hover {
@@ -867,12 +870,14 @@ button {
   grid-column: span 6;
   border-radius: 24px;
   overflow: hidden;
-  background: #ffffff;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
   display: flex;
   flex-direction: column;
-  transition: transform 0.35s var(--spring), box-shadow 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.35s var(--spring), box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
 }
 
 @media (min-width: 960px) {
@@ -1025,7 +1030,9 @@ button {
 }
 
 .pg-brand-tile {
-  background: #ffffff;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
   border-radius: 18px;
@@ -1035,6 +1042,20 @@ button {
   justify-content: space-between;
   gap: 14px;
   transition: transform 0.35s var(--spring), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.catalogue-controls,
+.catalogue-card,
+.lab-photo-card,
+.parent-enterprise-card,
+.leader-editorial,
+.contact-panel,
+.inquiry-panel,
+.admin-login-card,
+.admin-panel-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 .pg-brand-tile:hover {
@@ -2058,6 +2079,29 @@ button {
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+/* Frosted Mineral-Pearl Glass Surfaces across all cards */
+.editorial-pillar:hover,
+.story-card:hover,
+.pg-brand-tile:hover,
+.lab-photo-card:hover,
+.leader-editorial:hover {
+  background: var(--glass-bg-hover);
+}
+
+.catalogue-controls,
+.catalogue-card,
+.lab-photo-card,
+.parent-enterprise-card,
+.leader-editorial,
+.contact-panel,
+.inquiry-panel,
+.admin-login-card,
+.admin-panel-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 /* Animations */

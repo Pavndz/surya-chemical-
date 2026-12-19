@@ -45,11 +45,20 @@ export default function Navbar() {
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((prev) => !prev)}
             >
-              <span className="menu-dots" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                {menuOpen ? (
+                  <>
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                  </>
+                ) : (
+                  <>
+                    <path d="M4 7h16" />
+                    <path d="M4 12h16" />
+                    <path d="M4 17h12" />
+                  </>
+                )}
+              </svg>
               <span>{menuOpen ? 'Close' : 'Menu'}</span>
             </button>
           </div>

@@ -257,7 +257,7 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: 8px;
   height: 40px;
   padding: 0 18px;
   border-radius: 999px;
@@ -267,26 +267,25 @@ button {
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(15, 37, 43, 0.14);
   transition: background-color 0.25s ease, transform 0.3s var(--spring);
 }
 
-.menu-pill-trigger:hover {
+.menu-pill-trigger svg {
+  display: block;
+  flex-shrink: 0;
+  color: #5eead4;
+}
+
+.menu-pill-trigger:hover,
+.menu-pill-trigger.is-open {
   background: var(--accent);
   transform: translateY(-1px);
 }
 
-.menu-dots {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.menu-dots i {
-  display: block;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #5eead4;
+.menu-pill-trigger:hover svg,
+.menu-pill-trigger.is-open svg {
+  color: #ffffff;
 }
 
 .drawer-backdrop {

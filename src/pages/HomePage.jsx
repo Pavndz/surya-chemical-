@@ -16,7 +16,7 @@ export default function HomePage() {
             <span className="kicker">Our Commitment</span>
             <h2 className="display-heading">
               Everyday care backed by{' '}
-              <span className="serif" style={{ color: '#7dd3fc', WebkitTextFillColor: '#7dd3fc' }}>
+              <span className="serif" style={{ color: '#5eead4', WebkitTextFillColor: '#5eead4' }}>
                 Surya Group
               </span>{' '}
               trust.

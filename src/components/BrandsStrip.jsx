@@ -18,18 +18,24 @@ export default function BrandsStrip() {
         </div>
 
         <div className="pg-brands-grid">
-          {BRANDS.map((brand) => (
+          {BRANDS.map((brand, idx) => (
             <Link
               to={`/solutions?brand=${encodeURIComponent(brand.name)}`}
-              className="pg-brand-tile reveal"
+              className="pg-brand-tile reveal visible"
+              style={{ borderTop: `3px solid ${brand.color}` }}
               key={brand.name}
             >
-              <span
-                className="pg-brand-pill"
-                style={{ color: brand.color, backgroundColor: brand.bg }}
-              >
-                {brand.name}
-              </span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span
+                  className="pg-brand-pill"
+                  style={{ color: brand.color, backgroundColor: brand.bg }}
+                >
+                  {brand.name}
+                </span>
+                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)' }}>
+                  0{idx + 1}
+                </span>
+              </div>
               <p>{brand.desc}</p>
               <span className="pg-brand-link">View products →</span>
             </Link>

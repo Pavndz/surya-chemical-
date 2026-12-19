@@ -8,6 +8,18 @@ const HERO_REEL = [
   { src: '/assets/facility.jpg', alt: 'Surya Labs manufacturing facility in Bhopal' },
 ];
 
+const MARQUEE_ITEMS = [
+  'Surya Hygiene',
+  'Surya Luxury',
+  'Surya Hygiene Professional',
+  'H2O Chlore',
+  'Surya Public Health',
+  'Surya Essentials',
+  '85 Formulations • 14 Categories',
+  'Under Surya Group (Since 1986)',
+  'Govindpura Industrial Area, Bhopal',
+];
+
 export default function Hero() {
   const [activeSlide, setActiveSlide] = useState(0);
 
@@ -19,45 +31,57 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="hero-corp">
-      <div className="container hero-corp-grid">
-        <div className="hero-corp-copy reveal visible">
-          <span className="kicker">Govindpura Industrial Area • Bhopal</span>
-          <h1 className="hero-corp-title">
-            Precision chemistry for <span className="serif">everyday</span> hygiene &amp; care.
+    <section className="hero-editorial-arch">
+      <div className="hero-blueprint-grid" aria-hidden="true" />
+      <div className="container hero-arch-grid">
+        <div className="hero-arch-copy reveal visible">
+          <div className="hero-tag-row">
+            <span className="hero-pulse-dot" />
+            <span>Govindpura Industrial Area • Bhopal 462023</span>
+          </div>
+
+          <h1 className="hero-arch-title">
+            Crafted by <span className="serif">science</span>, <br />
+            trusted in every <span className="hero-underline">home</span>.
           </h1>
-          <p className="hero-corp-sub">
-            Operating from our research and manufacturing facility in Bhopal, Surya Labs develops
-            laboratory-tested home hygiene, personal care, water treatment, and institutional
-            formulations engineered for consistent purity and performance.
+
+          <p className="hero-arch-sub">
+            From our laboratory and manufacturing hub in Bhopal, Surya Labs formulates 85+
+            batch-verified hygiene, personal care, water treatment, and institutional solutions
+            under the legacy of <strong>Surya Group (Since 1986)</strong>.
           </p>
+
           <div className="hero-corp-actions">
             <Link to="/solutions" className="pill-btn pill-btn-primary">
-              Explore 85+ Formulations
+              Explore 85 Formulations →
             </Link>
             <Link to="/contact" className="pill-btn pill-btn-outline">
-              Request Business Inquiry
+              Business &amp; Bulk Inquiry
             </Link>
           </div>
 
-          <div className="hero-corp-stats">
-            <div className="hero-corp-stat">
-              <strong>Batch-Verified Quality</strong>
-              <span>In-house pH, viscosity &amp; stability checks</span>
+          <div className="hero-metric-strip">
+            <div>
+              <strong>85+</strong>
+              <span>Formulations</span>
             </div>
-            <div className="hero-corp-stat">
-              <strong>7 Specialized Brands</strong>
-              <span>85 formulations across 14 categories</span>
+            <div>
+              <strong>14</strong>
+              <span>Categories</span>
             </div>
-            <div className="hero-corp-stat">
-              <strong>Under Surya Group</strong>
-              <span>Industrial heritage since 1986</span>
+            <div>
+              <strong>07</strong>
+              <span>Specialized Brands</span>
+            </div>
+            <div>
+              <strong>1986</strong>
+              <span>Surya Group Legacy</span>
             </div>
           </div>
         </div>
 
-        <div className="hero-corp-media reveal visible">
-          <div className="hero-corp-frame">
+        <div className="hero-arch-visual reveal visible">
+          <div className="hero-arch-frame">
             {HERO_REEL.map((slide, idx) => (
               <img
                 key={slide.src}
@@ -66,14 +90,22 @@ export default function Hero() {
                 className={`hero-reel-slide${idx === activeSlide ? ' is-active' : ''}`}
               />
             ))}
-          </div>
-          <div className="hero-corp-badge">
-            <div className="hero-badge-dot" />
-            <div>
-              <strong>Bhopal R&amp;D &amp; Manufacturing</strong>
-              <span>Plot 19, FH Sector • Govindpura</span>
+            <div className="hero-arch-caption">
+              <span>Live Lab Showcase</span>
+              <strong>Batch-Tested Purity &amp; Stability</strong>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Editorial Marquee Ticker */}
+      <div className="editorial-marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+            <span className="marquee-item" key={`${item}-${idx}`}>
+              <span className="marquee-dot">✦</span> {item}
+            </span>
+          ))}
         </div>
       </div>
     </section>

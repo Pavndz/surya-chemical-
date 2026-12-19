@@ -1904,12 +1904,10 @@ button {
    Footer
    ========================================================================== */
 .footer {
-  background: linear-gradient(180deg, rgba(226, 236, 233, 0.88) 0%, rgba(210, 225, 220, 0.96) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  color: var(--text-secondary);
+  background: linear-gradient(135deg, #0f252b 0%, #0f524c 58%, #0d9488 100%);
+  color: rgba(255, 255, 255, 0.86);
   padding: 68px 0 34px;
-  border-top: 1px solid rgba(15, 37, 43, 0.12);
+  border-top: 1px solid rgba(94, 234, 212, 0.25);
 }
 
 .footer-top {
@@ -1917,14 +1915,17 @@ button {
   grid-template-columns: 1.4fr 0.8fr 0.9fr 1.1fr;
   gap: 44px;
   padding-bottom: 48px;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .footer-logo-box {
   display: inline-flex;
   align-items: center;
-  background: transparent;
-  padding: 0;
+  background: rgba(248, 251, 250, 0.94);
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+  padding: 8px 16px;
+  border-radius: 14px;
   margin-bottom: 18px;
   transition: transform 0.35s var(--spring);
 }
@@ -1934,12 +1935,12 @@ button {
 }
 
 .footer-logo-box img {
-  height: 46px;
+  height: 40px;
   width: auto;
 }
 
 .footer h4 {
-  color: var(--accent-dark);
+  color: #5eead4;
   font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -1956,11 +1957,11 @@ button {
 }
 
 .footer ul strong {
-  color: var(--text-primary);
+  color: #ffffff;
 }
 
 .footer ul a:hover {
-  color: var(--accent);
+  color: #99f6e4;
 }
 
 .footer-bottom {
@@ -1971,7 +1972,7 @@ button {
   flex-wrap: wrap;
   gap: 16px;
   font-size: 0.84rem;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.65);
 }
 
 /* ==========================================================================

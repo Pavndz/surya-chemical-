@@ -174,11 +174,12 @@ button {
    Floating Glass Pill Navigation Bar
    ========================================================================== */
 .floating-nav-wrap {
-  position: sticky;
+  position: fixed;
   top: 14px;
+  left: 0;
+  right: 0;
   z-index: 1000;
   padding: 0 20px;
-  margin-top: 14px;
 }
 
 .floating-nav {
@@ -291,9 +292,8 @@ button {
    ========================================================================== */
 .hero-fullbleed {
   position: relative;
-  min-height: 92vh;
-  margin-top: -98px;
-  padding-top: 120px;
+  min-height: 100vh;
+  padding-top: 116px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -356,11 +356,12 @@ button {
   max-width: 720px;
 }
 
-.hero-tag-glass {
-  background: rgba(255, 255, 255, 0.14);
+.hero-fullbleed .hero-tag-glass {
+  background: rgba(17, 25, 39, 0.52);
   border: 1px solid rgba(255, 255, 255, 0.24);
   backdrop-filter: blur(14px);
-  color: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(14px);
+  color: rgba(255, 255, 255, 0.94);
 }
 
 .hero-underline-light {
@@ -401,19 +402,22 @@ button {
   transform: translateY(-2px);
 }
 
-.hero-metric-glass {
+.hero-fullbleed .hero-metric-glass {
   max-width: 760px;
-  background: rgba(17, 25, 39, 0.56);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(18px);
+  margin-top: 36px;
+  background: rgba(17, 25, 39, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
 }
 
-.hero-metric-glass strong {
+.hero-fullbleed .hero-metric-glass strong {
   color: #ffffff;
 }
 
-.hero-metric-glass span {
-  color: rgba(255, 255, 255, 0.76);
+.hero-fullbleed .hero-metric-glass span {
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .hero-blueprint-grid {
@@ -630,7 +634,7 @@ button {
 
 /* Subpage Editorial Header */
 .page-banner {
-  padding: 72px 0 64px;
+  padding: 132px 0 64px;
   background: linear-gradient(135deg, #0b1f3a 0%, #13315c 60%, #0f4c81 100%);
   color: #ffffff;
 }
@@ -2118,9 +2122,12 @@ button {
   }
 
   .hero-fullbleed {
-    margin-top: -94px;
-    padding-top: 110px;
+    padding-top: 100px;
     min-height: auto;
+  }
+
+  .page-banner {
+    padding: 112px 0 48px;
   }
 
   .hero-fullbleed-content {

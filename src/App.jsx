@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { StoreProvider } from './context/StoreContext';
-import IntroLoader from './components/IntroLoader';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
@@ -48,7 +47,6 @@ export default function App() {
   return (
     <StoreProvider>
       <BrowserRouter>
-        <IntroLoader />
         <ScrollAndRevealHandler />
         <Navbar />
         <main id="top" className="page-transition">

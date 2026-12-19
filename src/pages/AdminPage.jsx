@@ -509,7 +509,7 @@ export default function AdminPage() {
                 <div className="admin-table-wrap">
                   {groupedAdminCategories.map((cat) => (
                     <div className="admin-category-box" key={cat.id}>
-                      <div style={{ background: 'linear-gradient(135deg, #0f241d 0%, #184436 100%)', color: '#ffffff', padding: '10px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                      <div style={{ background: 'linear-gradient(135deg, #0b1f3a 0%, #0f4c81 100%)', color: '#ffffff', padding: '10px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                           {cat.image && (
                             <img

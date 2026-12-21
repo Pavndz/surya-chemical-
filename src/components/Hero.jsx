@@ -1,4 +1,49 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+
+const HERO_SLIDES = [
+  {
+    id: 'slide-1',
+    type: 'video',
+    src: '/assets/hero-lab-video.webm',
+    poster: '/assets/hero-lab.jpg',
+    tag: 'Govindpura Industrial Area • Bhopal 462023',
+    titleLead: 'Crafted by ',
+    titleAccent: 'science',
+    titleEnd: ', trusted in every home.',
+    sub: 'Operating from our laboratory and manufacturing hub in Bhopal, Surya Labs formulates 85+ batch-verified hygiene, personal care, water treatment, and institutional solutions under Surya Group (Since 1986).',
+  },
+  {
+    id: 'slide-2',
+    type: 'image',
+    src: '/assets/lab-glassware.jpg',
+    tag: 'Analytical R&D • Precision Glassware',
+    titleLead: 'Engineered for ',
+    titleAccent: 'purity',
+    titleEnd: ' & consistency.',
+    sub: 'Every formulation undergoes calibrated bench trials, pH verification, and stability testing to deliver dependable real-world performance across India.',
+  },
+  {
+    id: 'slide-3',
+    type: 'image',
+    src: '/assets/products-care.jpg',
+    tag: 'Home, Personal & Institutional Care',
+    titleLead: '7 specialized ',
+    titleAccent: 'brands',
+    titleEnd: ', 85+ formulations.',
+    sub: 'From Surya Hygiene and Surya Luxury to H2O Chlore and Surya Hygiene Professional—scalable retail, hospitality, and private-label solutions.',
+  },
+  {
+    id: 'slide-4',
+    type: 'image',
+    src: '/assets/facility.jpg',
+    tag: 'Modern Manufacturing • Bhopal Hub',
+    titleLead: 'Scalable ',
+    titleAccent: 'quality',
+    titleEnd: ' at every batch.',
+    sub: 'Hygienic stainless-steel blending and disciplined packaging lines serving households, clinics, industries, and distributors.',
+  },
+];
 
 const MARQUEE_ITEMS = [
   'Surya Hygiene',
@@ -13,43 +58,83 @@ const MARQUEE_ITEMS = [
 ];
 
 export default function Hero() {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActive((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const prevSlide = () => setActive((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  const nextSlide = () => setActive((prev) => (prev + 1) % HERO_SLIDES.length);
+  const current = HERO_SLIDES[active];
+
   return (
     <section className="hero-fullbleed">
-      {/* Full-Bleed HTML5 Laboratory Video */}
+      {/* Sliding Media Track (Video + Laboratory Photo Slides) */}
       <div className="hero-fullbleed-bg">
-        <video
-          className="hero-video-bg"
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="/assets/hero-lab.jpg"
-        >
-          <source src="/assets/hero-lab-video.webm" type="video/webm" />
-        </video>
+        {HERO_SLIDES.map((slide, idx) =>
+          slide.type === 'video' ? (
+            <video
+              key={slide.id}
+              className={`hero-slide-media${idx === active ? ' is-active' : ''}`}
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster={slide.poster}
+            >
+              <source src={slide.src} type="video/webm" />
+            </video>
+          ) : (
+            <img
+              key={slide.id}
+              src={slide.src}
+              alt={slide.tag}
+              className={`hero-slide-media${idx === active ? ' is-active' : ''}`}
+            />
+          )
+        )}
         <div className="hero-fullbleed-scrim" />
       </div>
 
+      {/* Left / Right Slider Controls */}
+      <button
+        type="button"
+        className="hero-slider-arrow prev"
+        onClick={prevSlide}
+        aria-label="Previous slide"
+      >
+        ‹
+      </button>
+      <button
+        type="button"
+        className="hero-slider-arrow next"
+        onClick={nextSlide}
+        aria-label="Next slide"
+      >
+        ›
+      </button>
+
       <div className="container hero-fullbleed-content">
-        <div className="hero-fullbleed-inner reveal visible">
+        <div className="hero-fullbleed-inner hero-slide-text-anim" key={current.id}>
           <div className="hero-tag-row hero-tag-glass">
             <span className="hero-pulse-dot" />
-            <span>Govindpura Industrial Area • Bhopal 462023</span>
+            <span>{current.tag}</span>
           </div>
 
           <h1 className="hero-arch-title" style={{ color: '#ffffff' }}>
-            Crafted by{' '}
+            {current.titleLead}
             <span className="serif" style={{ color: '#5eead4', WebkitTextFillColor: '#5eead4' }}>
-              science
+              {current.titleAccent}
             </span>
-            , <br />
-            trusted in every <span className="hero-underline-light">home</span>.
+            {current.titleEnd}
           </h1>
 
           <p className="hero-arch-sub" style={{ color: 'rgba(255, 255, 255, 0.88)' }}>
-            From our laboratory and manufacturing hub in Bhopal, Surya Labs formulates 85+
-            batch-verified hygiene, personal care, water treatment, and institutional solutions
-            under the legacy of <strong>Surya Group (Since 1986)</strong>.
+            {current.sub}
           </p>
 
           <div className="hero-corp-actions">
@@ -62,22 +147,37 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero-metric-strip hero-metric-glass reveal visible">
-          <div>
-            <strong>85+</strong>
-            <span>Formulations</span>
+        <div className="hero-bottom-controls">
+          <div className="hero-metric-strip hero-metric-glass">
+            <div>
+              <strong>85+</strong>
+              <span>Formulations</span>
+            </div>
+            <div>
+              <strong>14</strong>
+              <span>Categories</span>
+            </div>
+            <div>
+              <strong>07</strong>
+              <span>Specialized Brands</span>
+            </div>
+            <div>
+              <strong>1986</strong>
+              <span>Surya Group Legacy</span>
+            </div>
           </div>
-          <div>
-            <strong>14</strong>
-            <span>Categories</span>
-          </div>
-          <div>
-            <strong>07</strong>
-            <span>Specialized Brands</span>
-          </div>
-          <div>
-            <strong>1986</strong>
-            <span>Surya Group Legacy</span>
+
+          {/* Galaxy-Style Slide Progress Indicators */}
+          <div className="hero-slide-dots" role="tablist" aria-label="Hero slides">
+            {HERO_SLIDES.map((s, idx) => (
+              <button
+                key={s.id}
+                type="button"
+                className={`hero-dot-btn${idx === active ? ' active' : ''}`}
+                onClick={() => setActive(idx)}
+                aria-label={`Go to slide ${idx + 1}`}
+              />
+            ))}
           </div>
         </div>
       </div>

@@ -57,9 +57,8 @@ export default function BrandsStrip() {
                 Our <span className="serif">brands</span>, one quality standard.
               </h2>
             </div>
-            <p className="lead-copy" style={{ maxWidth: '640px' }}>
-              Explore our specialized brand architecture across home hygiene, personal care,
-              water sanitation, and commercial solutions.
+            <p className="lead-copy" style={{ maxWidth: '600px' }}>
+              7 specialized brands across home hygiene, personal care, water treatment &amp; industrial solutions.
             </p>
           </div>
           <Link to="/solutions#catalogue" className="pill-btn pill-btn-primary">

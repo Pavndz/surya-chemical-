@@ -11,9 +11,8 @@ export default function Footer() {
             <div className="footer-logo-box">
               <img src="/assets/logo.png" alt="Surya Labs" />
             </div>
-            <p style={{ maxWidth: '320px', fontSize: '0.92rem', lineHeight: '1.7', marginBottom: '14px' }}>
-              Science-backed hygiene, personal care, and specialty formulations manufactured with
-              precision at Govindpura Industrial Area, Bhopal.
+            <p style={{ maxWidth: '300px', fontSize: '0.9rem', lineHeight: '1.65', marginBottom: '14px' }}>
+              Batch-verified hygiene, personal care &amp; specialty chemical formulations — Bhopal.
             </p>
             <span className="footer-heritage-badge">Surya Group • Est. 1986</span>
           </div>

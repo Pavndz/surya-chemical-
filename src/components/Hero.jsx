@@ -11,7 +11,7 @@ const HERO_SLIDES = [
     titleLead: 'Crafted by ',
     titleAccent: 'science',
     titleEnd: ', trusted in every home.',
-    sub: 'Operating from our laboratory and manufacturing hub in Bhopal, Surya Labs formulates 85+ batch-verified hygiene, personal care, water treatment, and institutional solutions under Surya Group (Since 1986).',
+    sub: '85+ batch-verified hygiene, personal care, water treatment & institutional formulations. Surya Group (Est. 1986).',
   },
   {
     id: 'slide-2',
@@ -21,7 +21,7 @@ const HERO_SLIDES = [
     titleLead: 'Engineered for ',
     titleAccent: 'purity',
     titleEnd: ' & consistency.',
-    sub: 'Every formulation undergoes calibrated bench trials, pH verification, and stability testing to deliver dependable real-world performance across India.',
+    sub: 'Calibrated bench trials, pH verification, and accelerated stability testing for every production batch.',
   },
   {
     id: 'slide-3',
@@ -31,7 +31,7 @@ const HERO_SLIDES = [
     titleLead: '7 specialized ',
     titleAccent: 'brands',
     titleEnd: ', 85+ formulations.',
-    sub: 'From Surya Hygiene and Surya Luxury to H2O Chlore and Surya Hygiene Professional: scalable retail, hospitality, and private-label solutions.',
+    sub: 'Surya Hygiene, Surya Luxury, H2O Chlore & Hygiene Professional — retail, hospitality & private-label ready.',
   },
   {
     id: 'slide-4',
@@ -41,7 +41,7 @@ const HERO_SLIDES = [
     titleLead: 'Scalable ',
     titleAccent: 'quality',
     titleEnd: ' in every batch.',
-    sub: 'Hygienic stainless-steel blending and disciplined packaging lines serving households, clinics, industries, and distributors.',
+    sub: 'Hygienic stainless-steel blending vessels and precision packaging lines in Bhopal.',
   },
 ];
 

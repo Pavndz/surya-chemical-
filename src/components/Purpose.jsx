@@ -6,28 +6,28 @@ const PILLARS = [
   {
     index: '01 / SCIENCE',
     title: 'Evidence-Led Formulations',
-    desc: 'Every product is developed with balanced active ingredients tested for stability, viscosity, and dependable daily performance.',
+    desc: 'Balanced actives tested for pH, viscosity, and stability.',
     image: '/assets/mosaic-editorial-lab.jpg',
     stat: '85+ Tested Formulas',
   },
   {
     index: '02 / SAFETY',
     title: 'Responsible Material Care',
-    desc: 'We select clean, well-characterized raw materials so households, clinics, and commercial spaces receive gentle yet effective protection.',
+    desc: 'Characterized raw materials for household and clinical safety.',
     image: '/assets/mosaic-formulation-craft.jpg',
     stat: '100% Batch Verified',
   },
   {
     index: '03 / SCALE',
     title: 'Sustainable Bulk & Packaging',
-    desc: 'High-dilution institutional concentrates (5L–50L) and agile manufacturing at Govindpura reduce single-use plastic waste.',
+    desc: '5L–50L high-dilution concentrates reducing plastic waste.',
     image: '/assets/facility.jpg',
     stat: '5L–50L Bulk Ready',
   },
   {
     index: '04 / COMMUNITY',
     title: 'Public Health & Direct Trust',
-    desc: 'From vector-control and water sanitation to hands-on leadership accountability, we serve homes and institutions across India.',
+    desc: 'Vector-control, water sanitation & direct Bhopal accountability.',
     image: '/assets/mosaic-home-luxury.jpg',
     stat: 'Since 1986 Heritage',
   },
@@ -65,9 +65,8 @@ export default function Purpose() {
                 Making trusted hygiene a <span className="serif">daily</span> standard.
               </h2>
             </div>
-            <p className="lead-copy" style={{ maxWidth: '660px' }}>
-              Guided by global benchmarks in consumer care, Surya Labs unites disciplined
-              laboratory chemistry with responsible manufacturing in Bhopal.
+            <p className="lead-copy" style={{ maxWidth: '620px' }}>
+              Disciplined laboratory chemistry &amp; batch-verified manufacturing in Bhopal.
             </p>
           </div>
 

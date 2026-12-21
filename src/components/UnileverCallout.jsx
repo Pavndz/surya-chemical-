@@ -30,9 +30,8 @@ export default function UnileverCallout() {
               Scale with <span className="serif" style={{ color: '#5eead4' }}>confidence</span> from Bhopal.
             </h2>
             <p>
-              Whether you are expanding regional retail distribution, sourcing 5L–50L institutional
-              hygiene concentrates, or launching a custom private-label line, our Govindpura
-              manufacturing hub delivers consistent batch-verified quality.
+              Bulk 5L–50L institutional supply, regional retail distribution &amp; custom private-label
+              formulations from Govindpura, Bhopal.
             </p>
 
             <form className="unilever-quick-subscribe" onSubmit={handleSubscribe}>

@@ -7444,3 +7444,34 @@ body {
     text-overflow: ellipsis;
   }
 }
+
+
+/* ==========================================================================
+   Normal Clean Sans-Serif Font Outside Hero (Hero Keeps Fraunces Display Font)
+   ========================================================================== */
+.display-heading,
+.radsann-serif-h2,
+.radsann-challenge-card h3,
+.radsann-product-body h3,
+.product-detail-modal h3,
+.serif {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-style: normal !important;
+}
+
+.display-heading,
+.radsann-serif-h2 {
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.radsann-challenge-card h3,
+.radsann-product-body h3 {
+  font-weight: 600 !important;
+}
+
+.radsann-split-h1,
+.botanical-hero-title {
+  font-family: 'Fraunces', Georgia, serif !important;
+  font-weight: 500 !important;
+}

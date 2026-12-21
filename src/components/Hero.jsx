@@ -7,7 +7,7 @@ const HERO_SLIDES = [
     type: 'video',
     src: '/assets/hero-lab-video.webm',
     poster: '/assets/hero-lab.jpg',
-    tag: 'Govindpura Industrial Area • Bhopal 462023',
+    tag: 'Govindpura Industrial Area, Bhopal 462023',
     titleLead: 'Crafted by ',
     titleAccent: 'science',
     titleEnd: ', trusted in every home.',
@@ -17,7 +17,7 @@ const HERO_SLIDES = [
     id: 'slide-2',
     type: 'image',
     src: '/assets/lab-glassware.jpg',
-    tag: 'Analytical R&D • Precision Glassware',
+    tag: 'Analytical R&D — Precision Glassware',
     titleLead: 'Engineered for ',
     titleAccent: 'purity',
     titleEnd: ' & consistency.',
@@ -31,16 +31,16 @@ const HERO_SLIDES = [
     titleLead: '7 specialized ',
     titleAccent: 'brands',
     titleEnd: ', 85+ formulations.',
-    sub: 'From Surya Hygiene and Surya Luxury to H2O Chlore and Surya Hygiene Professional—scalable retail, hospitality, and private-label solutions.',
+    sub: 'From Surya Hygiene and Surya Luxury to H2O Chlore and Surya Hygiene Professional: scalable retail, hospitality, and private-label solutions.',
   },
   {
     id: 'slide-4',
     type: 'image',
     src: '/assets/facility.jpg',
-    tag: 'Modern Manufacturing • Bhopal Hub',
+    tag: 'Modern Manufacturing — Bhopal Hub',
     titleLead: 'Scalable ',
     titleAccent: 'quality',
-    titleEnd: ' at every batch.',
+    titleEnd: ' in every batch.',
     sub: 'Hygienic stainless-steel blending and disciplined packaging lines serving households, clinics, industries, and distributors.',
   },
 ];
@@ -73,30 +73,35 @@ export default function Hero() {
 
   return (
     <section className="hero-fullbleed">
-      {/* Sliding Media Track (Video + Laboratory Photo Slides) */}
+      {/* Horizontal Sliding Media Track (Video + Laboratory Photo Slides) */}
       <div className="hero-fullbleed-bg">
-        {HERO_SLIDES.map((slide, idx) =>
-          slide.type === 'video' ? (
-            <video
-              key={slide.id}
-              className={`hero-slide-media${idx === active ? ' is-active' : ''}`}
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster={slide.poster}
-            >
-              <source src={slide.src} type="video/webm" />
-            </video>
-          ) : (
-            <img
-              key={slide.id}
-              src={slide.src}
-              alt={slide.tag}
-              className={`hero-slide-media${idx === active ? ' is-active' : ''}`}
-            />
-          )
-        )}
+        <div
+          className="hero-slider-track"
+          style={{ transform: `translateX(-${active * 100}%)` }}
+        >
+          {HERO_SLIDES.map((slide) => (
+            <div className="hero-slide-item" key={slide.id}>
+              {slide.type === 'video' ? (
+                <video
+                  className="hero-slide-media"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  poster={slide.poster}
+                >
+                  <source src={slide.src} type="video/webm" />
+                </video>
+              ) : (
+                <img
+                  src={slide.src}
+                  alt={slide.tag}
+                  className="hero-slide-media"
+                />
+              )}
+            </div>
+          ))}
+        </div>
         <div className="hero-fullbleed-scrim" />
       </div>
 
@@ -147,27 +152,25 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero-bottom-controls">
-          <div className="hero-metric-strip hero-metric-glass">
-            <div>
-              <strong>85+</strong>
-              <span>Formulations</span>
-            </div>
-            <div>
-              <strong>14</strong>
-              <span>Categories</span>
-            </div>
-            <div>
-              <strong>07</strong>
-              <span>Specialized Brands</span>
-            </div>
-            <div>
-              <strong>1986</strong>
-              <span>Surya Group Legacy</span>
-            </div>
+        <div className="hero-bottom-controls unilever-hero-bar">
+          <div className="unilever-hero-tabs" role="tablist" aria-label="Hero showcase topics">
+            {[
+              '01. Science & R&D',
+              '02. Analytical Purity',
+              '03. 7 Specialized Brands',
+              '04. Bhopal Manufacturing',
+            ].map((label, idx) => (
+              <button
+                key={label}
+                type="button"
+                className={`unilever-hero-tab${idx === active ? ' active' : ''}`}
+                onClick={() => setActive(idx)}
+              >
+                {label}
+              </button>
+            ))}
           </div>
 
-          {/* Galaxy-Style Slide Progress Indicators */}
           <div className="hero-slide-dots" role="tablist" aria-label="Hero slides">
             {HERO_SLIDES.map((s, idx) => (
               <button
@@ -179,17 +182,6 @@ export default function Hero() {
               />
             ))}
           </div>
-        </div>
-      </div>
-
-      {/* Editorial Marquee Ticker */}
-      <div className="editorial-marquee" aria-hidden="true">
-        <div className="marquee-track">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
-            <span className="marquee-item" key={`${item}-${idx}`}>
-              <span className="marquee-dot">✦</span> {item}
-            </span>
-          ))}
         </div>
       </div>
     </section>

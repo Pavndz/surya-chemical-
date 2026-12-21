@@ -5,30 +5,29 @@
    ========================================================================== */
 
 :root {
-  --bg-white: #ffffff;
-  --bg-stone: #f3f6fa;
-  --bg-warm: #ffffff;
-  --bg-ink: #001f5b;
-  --bg-ink-soft: #00338d;
+  --bg-white: #edf3f1;
+  --bg-stone: #dfe9e6;
+  --bg-warm: rgba(248, 251, 250, 0.82);
+  --bg-ink: #0f252b;
+  --bg-ink-soft: #173740;
 
-  --glass-bg: #ffffff;
-  --glass-bg-hover: #ffffff;
-  --glass-border: rgba(0, 31, 91, 0.09);
-  --glass-shadow: 0 10px 30px rgba(0, 31, 91, 0.05);
+  --glass-bg: rgba(248, 251, 250, 0.8);
+  --glass-bg-hover: rgba(252, 254, 253, 0.96);
+  --glass-border: rgba(15, 37, 43, 0.1);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 12px 34px rgba(15, 37, 43, 0.06);
 
-  --text-primary: #0a1f44;
-  --text-secondary: #3e5270;
-  --text-muted: #687b96;
+  --text-primary: #0f252b;
+  --text-secondary: #3b555c;
+  --text-muted: #627c84;
 
-  /* Unilever & Galaxy Surfactants Royal Cobalt + Cyan Accent */
-  --accent: #0046a8;
-  --accent-dark: #00338d;
-  --accent-secondary: #0095d9;
+  --accent: #0f766e;
+  --accent-dark: #0b5a54;
+  --accent-secondary: #c8102e;
   --surya-red: #c8102e;
-  --accent-gradient: linear-gradient(135deg, #00338d 0%, #0085ca 100%);
-  --accent-tint: rgba(0, 70, 168, 0.08);
+  --accent-gradient: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+  --accent-tint: rgba(15, 118, 110, 0.1);
 
-  --hairline: rgba(0, 31, 91, 0.09);
+  --hairline: rgba(15, 37, 43, 0.1);
   --hairline-light: rgba(255, 255, 255, 0.18);
 
   --container: 1260px;
@@ -55,7 +54,8 @@ html {
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--text-primary);
-  background: var(--bg-white);
+  background: linear-gradient(160deg, #eff5f3 0%, #e4edea 52%, #d9e5e1 100%);
+  background-attachment: fixed;
   line-height: 1.65;
   overflow-x: hidden;
 }
@@ -205,7 +205,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(242, 247, 245, 0.9);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--hairline);
@@ -213,7 +213,7 @@ button {
 }
 
 .corp-navbar.scrolled {
-  box-shadow: 0 10px 30px rgba(0, 31, 91, 0.08);
+  box-shadow: 0 10px 30px rgba(15, 37, 43, 0.08);
 }
 
 .corp-nav-inner {
@@ -358,9 +358,9 @@ button {
   inset: 0;
   background: linear-gradient(
     105deg,
-    rgba(0, 26, 77, 0.88) 0%,
-    rgba(0, 51, 141, 0.6) 52%,
-    rgba(0, 26, 77, 0.25) 100%
+    rgba(13, 28, 32, 0.86) 0%,
+    rgba(15, 45, 48, 0.6) 52%,
+    rgba(15, 37, 43, 0.25) 100%
   );
 }
 
@@ -658,16 +658,16 @@ button {
 /* Subpage Editorial Header */
 .page-banner {
   padding: 84px 0 64px;
-  background: linear-gradient(135deg, #001f5b 0%, #00338d 58%, #0077b6 100%);
+  background: linear-gradient(135deg, #0f252b 0%, #0f524c 58%, #0d9488 100%);
   color: #ffffff;
 }
 
 .page-banner .kicker {
-  color: #7dd3fc;
+  color: #5eead4;
 }
 
 .page-banner .kicker::before {
-  background: #7dd3fc;
+  background: #5eead4;
 }
 
 .page-banner .display-heading {
@@ -676,7 +676,7 @@ button {
 }
 
 .page-banner .serif {
-  background: linear-gradient(135deg, #bae6fd 0%, #7dd3fc 100%);
+  background: linear-gradient(135deg, #99f6e4 0%, #5eead4 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -756,17 +756,17 @@ button {
    P&G-Style Sapphire Commitment Band
    ========================================================================== */
 .pg-impact-band {
-  background: linear-gradient(135deg, #001f5b 0%, #00338d 60%, #0077b6 100%);
+  background: linear-gradient(135deg, #0f252b 0%, #0f5952 58%, #0d9488 100%);
   color: #ffffff;
   padding: 84px 0;
 }
 
 .pg-impact-band .kicker {
-  color: #7dd3fc;
+  color: #5eead4;
 }
 
 .pg-impact-band .kicker::before {
-  background: #7dd3fc;
+  background: #5eead4;
 }
 
 .pg-impact-band .display-heading {
@@ -1273,7 +1273,7 @@ button {
 }
 
 .catalogue-card-head {
-  background: linear-gradient(135deg, #001f5b 0%, #0046a8 100%);
+  background: linear-gradient(135deg, #0f252b 0%, #0f766e 100%);
   color: #ffffff;
   padding: 16px 22px;
   display: flex;
@@ -1287,7 +1287,7 @@ button {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: #7dd3fc;
+  color: #5eead4;
   margin-bottom: 2px;
 }
 
@@ -1480,7 +1480,7 @@ button {
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-height: 580px;
-  background: linear-gradient(135deg, #001f5b 0%, #00338d 60%, #0066a4 100%);
+  background: linear-gradient(135deg, #0f252b 0%, #0f524c 58%, #0d9488 100%);
   color: #ffffff;
 }
 
@@ -1504,11 +1504,11 @@ button {
 }
 
 .split-body .kicker {
-  color: #7dd3fc;
+  color: #5eead4;
 }
 
 .split-body .kicker::before {
-  background: #7dd3fc;
+  background: #5eead4;
 }
 
 .split-body .display-heading {
@@ -1516,7 +1516,7 @@ button {
 }
 
 .split-body .serif {
-  background: linear-gradient(135deg, #bae6fd 0%, #7dd3fc 100%);
+  background: linear-gradient(135deg, #99f6e4 0%, #5eead4 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -1824,10 +1824,10 @@ button {
    Footer
    ========================================================================== */
 .footer {
-  background: linear-gradient(135deg, #001640 0%, #00286e 60%, #0046a8 100%);
+  background: linear-gradient(135deg, #0f252b 0%, #0f524c 58%, #0d9488 100%);
   color: rgba(255, 255, 255, 0.88);
   padding: 68px 0 34px;
-  border-top: 2px solid rgba(125, 211, 252, 0.3);
+  border-top: 2px solid rgba(94, 234, 212, 0.25);
 }
 
 .footer-top {
@@ -1841,8 +1841,8 @@ button {
 .footer-logo-box {
   display: inline-flex;
   align-items: center;
-  background: #ffffff;
-  border: 1px solid rgba(125, 211, 252, 0.4);
+  background: rgba(248, 251, 250, 0.94);
+  border: 1px solid rgba(94, 234, 212, 0.35);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
   padding: 8px 16px;
   border-radius: 14px;
@@ -1860,7 +1860,7 @@ button {
 }
 
 .footer h4 {
-  color: #7dd3fc;
+  color: #5eead4;
   font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.12em;

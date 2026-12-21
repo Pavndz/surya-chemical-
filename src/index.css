@@ -7475,3 +7475,69 @@ body {
   font-family: 'Fraunces', Georgia, serif !important;
   font-weight: 500 !important;
 }
+
+
+/* ==========================================================================
+   Normalized, Balanced Font-Size Scale Across Entire Website
+   ========================================================================== */
+html {
+  font-size: 15px;
+}
+
+.radsann-split-h1,
+.botanical-hero-title,
+.hero-arch-title {
+  font-size: clamp(2rem, 3.2vw, 2.75rem) !important;
+  line-height: 1.15 !important;
+}
+
+.display-heading,
+.radsann-serif-h2 {
+  font-size: clamp(1.45rem, 2.3vw, 1.95rem) !important;
+  line-height: 1.22 !important;
+}
+
+.lead-copy,
+.radsann-split-sub {
+  font-size: 0.96rem !important;
+  line-height: 1.62 !important;
+}
+
+.radsann-challenge-card h3,
+.radsann-product-body h3,
+.catalogue-card-head h3,
+.stage-tab h3,
+.brand-card-body h3 {
+  font-size: 1.02rem !important;
+  line-height: 1.32 !important;
+}
+
+.radsann-challenge-card p,
+.brand-card-body p,
+.stage-tab p,
+.footer ul,
+.catalogue-row {
+  font-size: 0.88rem !important;
+}
+
+.home-inquiry-metric strong,
+.pg-stat-box strong {
+  font-size: 1.45rem !important;
+}
+
+@media (max-width: 600px) {
+  .radsann-split-h1,
+  .botanical-hero-title {
+    font-size: clamp(1.22rem, 4.6vw, 1.55rem) !important;
+    line-height: 1.14 !important;
+  }
+
+  .display-heading,
+  .radsann-serif-h2 {
+    font-size: 1.35rem !important;
+  }
+
+  .radsann-split-sub {
+    font-size: 0.74rem !important;
+  }
+}

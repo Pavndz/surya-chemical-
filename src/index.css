@@ -7541,3 +7541,29 @@ html {
     font-size: 0.74rem !important;
   }
 }
+
+
+/* ==========================================================================
+   Entire Website Normal Sans-Serif Font Style (Including Hero Section)
+   ========================================================================== */
+body,
+h1,
+h2,
+h3,
+h4,
+.radsann-split-h1,
+.botanical-hero-title,
+.hero-arch-title,
+.display-heading,
+.radsann-serif-h2,
+.serif {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-style: normal !important;
+}
+
+.radsann-split-h1,
+.botanical-hero-title,
+.display-heading,
+.radsann-serif-h2 {
+  font-weight: 700 !important;
+}

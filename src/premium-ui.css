@@ -8146,3 +8146,178 @@ body,
     drop-shadow(0 6px 0 rgba(20, 20, 20, 0.12))
     drop-shadow(0 16px 28px rgba(20, 20, 20, 0.18)) !important;
 }
+
+
+/* ==========================================================================
+   SITE-WIDE COLOR COMBINATION HARMONY (ONYX #141414, IVORY #FAF9F6, BRONZE #C5A47E)
+   ========================================================================== */
+.saf-proj-section,
+.saf-video-split-section {
+  background: #ffffff !important;
+}
+
+.saf-sol-section,
+.b2b-pillars-section {
+  background: #faf9f6 !important;
+}
+
+/* Harmonize Executive Inquiry Section from Green/Copper to Onyx & Champagne Bronze */
+.exec-inq-section {
+  background: #141414 !important;
+}
+
+.exec-inq-scrim {
+  background: linear-gradient(
+    95deg,
+    rgba(20, 20, 20, 0.9) 0%,
+    rgba(20, 20, 20, 0.76) 52%,
+    rgba(20, 20, 20, 0.62) 100%
+  ) !important;
+}
+
+.exec-topic-pill.active {
+  background: #b89365 !important;
+  border-color: #b89365 !important;
+  color: #ffffff !important;
+}
+
+.exec-field input:focus,
+.exec-field textarea:focus {
+  border-color: #b89365 !important;
+}
+
+.exec-checkbox-row {
+  background: #faf7f2 !important;
+  border-color: #ebe2d5 !important;
+}
+
+.exec-checkbox-row input {
+  accent-color: #b89365 !important;
+}
+
+.exec-submit-btn {
+  background: #b89365 !important;
+  color: #ffffff !important;
+}
+
+.exec-submit-btn:hover {
+  background: #141414 !important;
+}
+
+.exec-wa-pill {
+  border-color: rgba(197, 164, 126, 0.55) !important;
+}
+
+.exec-wa-pill:hover {
+  background: #b89365 !important;
+  border-color: #b89365 !important;
+}
+
+
+/* ==========================================================================
+   CONTACT PAGE COLOR COMBINATION HARMONY (MATCHING HOME EXECUTIVE SUITE)
+   ========================================================================== */
+.contact-section,
+#contact {
+  background: #faf9f6 !important;
+}
+
+.contact-panel {
+  background: #141414 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(197, 164, 126, 0.35) !important;
+  border-radius: 14px !important;
+}
+
+.contact-panel .kicker,
+.contact-panel .bento-kicker,
+.contact-panel .contact-label {
+  color: #e3c8a4 !important;
+}
+
+.contact-panel h2,
+.contact-panel h3,
+.contact-panel p,
+.contact-panel a,
+.contact-panel strong {
+  color: #ffffff !important;
+}
+
+.contact-panel .contact-detail-row {
+  border-bottom-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.inquiry-panel {
+  background: #ffffff !important;
+  border: 1px solid #e4ded3 !important;
+  border-top: 3px solid #b89365 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 22px 52px rgba(20, 20, 20, 0.06) !important;
+}
+
+.inquiry-panel input,
+.inquiry-panel select,
+.inquiry-panel textarea {
+  background: #faf9f6 !important;
+  border: 1px solid #e0dad0 !important;
+  border-radius: 8px !important;
+  color: #141414 !important;
+}
+
+.inquiry-panel input:focus,
+.inquiry-panel select:focus,
+.inquiry-panel textarea:focus {
+  border-color: #b89365 !important;
+  background: #ffffff !important;
+}
+
+.inquiry-panel button[type='submit'],
+.inquiry-panel .hero-solid-btn {
+  background: #b89365 !important;
+  border-color: #b89365 !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+}
+
+.inquiry-panel button[type='submit']:hover,
+.inquiry-panel .hero-solid-btn:hover {
+  background: #141414 !important;
+  border-color: #141414 !important;
+}
+
+.inquiry-panel a[href*='wa.me'],
+.inquiry-panel .whatsapp-btn {
+  background: #141414 !important;
+  border: 1px solid #141414 !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+}
+
+.inquiry-panel a[href*='wa.me']:hover,
+.inquiry-panel .whatsapp-btn:hover {
+  background: #b89365 !important;
+  border-color: #b89365 !important;
+}
+
+
+/* Contact.jsx .contact-value & button[type="button"] WhatsApp Contrast Fix */
+.contact-panel .contact-value,
+.contact-panel .contact-value a {
+  color: #ffffff !important;
+}
+
+.contact-panel .contact-row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+.inquiry-panel button[type='button'] {
+  background: #141414 !important;
+  border: 1px solid #141414 !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+}
+
+.inquiry-panel button[type='button']:hover {
+  background: #b89365 !important;
+  border-color: #b89365 !important;
+}

@@ -80,13 +80,13 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Giant Animated 3D Glass "Surya Lab" Wordmark */}
+      {/* Giant Animated 3D Glass "Surya Lab" Wordmark (Top-to-Bottom Drop) */}
       <motion.div
         className="saf-footer-3d-glass-wrap"
         aria-hidden="true"
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.25 }}
+        viewport={{ once: false, amount: 0.2 }}
       >
         <div className="saf-footer-3d-glass">
           {FOOTER_SURYA.map((ch, idx) => (
@@ -94,13 +94,18 @@ export default function Footer() {
               key={`fs-${idx}`}
               className="saf-3d-surya saf-intro-char"
               variants={{
-                hidden: { opacity: 0, y: 36, rotateX: -70, scale: 0.88 },
+                hidden: { opacity: 0, y: -95, rotateX: 45, scale: 0.9 },
                 visible: {
                   opacity: 1,
                   y: 0,
                   rotateX: 8,
                   scale: 1,
-                  transition: { duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] },
+                  transition: {
+                    type: 'spring',
+                    stiffness: 260,
+                    damping: 16,
+                    delay: idx * 0.09,
+                  },
                 },
               }}
             >
@@ -113,16 +118,17 @@ export default function Footer() {
               key={`fl-${idx}`}
               className="saf-3d-lab saf-intro-char"
               variants={{
-                hidden: { opacity: 0, y: 36, rotateX: -70, scale: 0.88 },
+                hidden: { opacity: 0, y: -95, rotateX: 45, scale: 0.9 },
                 visible: {
                   opacity: 1,
                   y: 0,
                   rotateX: 8,
                   scale: 1,
                   transition: {
-                    duration: 0.45,
-                    delay: (FOOTER_SURYA.length + idx) * 0.08,
-                    ease: [0.22, 1, 0.36, 1],
+                    type: 'spring',
+                    stiffness: 260,
+                    damping: 16,
+                    delay: (FOOTER_SURYA.length + idx) * 0.09,
                   },
                 },
               }}

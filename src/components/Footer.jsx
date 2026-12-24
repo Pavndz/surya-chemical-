@@ -2,6 +2,9 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useStore } from '../context/StoreContext';
 
+const FOOTER_SURYA = ['S', 'u', 'r', 'y', 'a'];
+const FOOTER_LAB = ['L', 'a', 'b'];
+
 export default function Footer() {
   const { settings } = useStore();
   return (
@@ -81,15 +84,52 @@ export default function Footer() {
       <motion.div
         className="saf-footer-3d-glass-wrap"
         aria-hidden="true"
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.25 }}
       >
         <div className="saf-footer-3d-glass">
-          <span className="saf-3d-surya">Surya</span>
+          {FOOTER_SURYA.map((ch, idx) => (
+            <motion.span
+              key={`fs-${idx}`}
+              className="saf-3d-surya saf-intro-char"
+              variants={{
+                hidden: { opacity: 0, y: 36, rotateX: -70, scale: 0.88 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  rotateX: 8,
+                  scale: 1,
+                  transition: { duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] },
+                },
+              }}
+            >
+              {ch}
+            </motion.span>
+          ))}
           <span className="saf-3d-space">&nbsp;</span>
-          <strong className="saf-3d-lab">Lab</strong>
+          {FOOTER_LAB.map((ch, idx) => (
+            <motion.strong
+              key={`fl-${idx}`}
+              className="saf-3d-lab saf-intro-char"
+              variants={{
+                hidden: { opacity: 0, y: 36, rotateX: -70, scale: 0.88 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  rotateX: 8,
+                  scale: 1,
+                  transition: {
+                    duration: 0.45,
+                    delay: (FOOTER_SURYA.length + idx) * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  },
+                },
+              }}
+            >
+              {ch}
+            </motion.strong>
+          ))}
         </div>
       </motion.div>
     </footer>

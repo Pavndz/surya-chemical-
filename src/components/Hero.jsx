@@ -25,7 +25,7 @@ const B2B_SLIDES = [
     kicker: 'INSTITUTIONAL CONCENTRATES • S1–S9',
     title: 'HIGH-DILUTION SYSTEMS FOR HOSPITALS & HOSPITALITY',
     subkicker: 'CONSISTENT PH, VISCOSITY & ANALYTICAL QUALITY CONTROL',
-    desc: 'Commercial 5L, 25L, and 50L concentrated hygiene solutions engineered for hotels, healthcare facilities, and corporate campuses.',
+    desc: 'Concentrated commercial hygiene solutions engineered for hotels, healthcare facilities, and corporate campuses.',
     photo: '/assets/hero-lab.jpg',
     productPrimary: {
       src: '/assets/real-deep-phenyl.jpg',
@@ -131,9 +131,7 @@ export default function Hero() {
               <span className="saf-vid-kicker">
                 <i /> {current.kicker}
               </span>
-              <h1 className="saf-vid-h1">{current.title}</h1>
-              <p className="saf-vid-subkicker">{current.subkicker}</p>
-              <p className="saf-vid-desc">{current.desc}</p>
+              <h1 className="saf-vid-h1" style={{ marginBottom: '26px' }}>{current.title}</h1>
 
               <div className="saf-vid-actions">
                 <Link to={current.to} className="saf-vid-explore-btn">
@@ -176,12 +174,12 @@ export default function Hero() {
             <span>Products &amp; Formulations</span>
           </div>
           <div className="saf-b2b-stat">
-            <strong>5L – 50L</strong>
-            <span>Bulk &amp; OEM Packaging</span>
+            <strong>Bulk &amp; OEM</strong>
+            <span>Institutional Packaging</span>
           </div>
           <div className="saf-b2b-stat">
-            <strong>14 Categories</strong>
-            <span>7 Specialized Brands</span>
+            <strong>Product Categories</strong>
+            <span>Specialized Brands</span>
           </div>
         </div>
       </div>

@@ -40,7 +40,7 @@ export default function EndToEndVideoSection() {
                 <span>01</span>
                 <div>
                   <strong>Automated Filling &amp; Capping</strong>
-                  <small>500ml retail bottles to 5L–50L institutional cans</small>
+                  <small>Retail packs to bulk institutional supply</small>
                 </div>
               </div>
               <div className="saf-video-spec-row">

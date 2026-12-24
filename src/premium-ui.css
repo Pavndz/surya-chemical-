@@ -7460,3 +7460,689 @@ body,
     flex-shrink: 0;
   }
 }
+
+
+/* ==========================================================================
+   LUXURY ARCHITECTURAL B2B INQUIRY SECTION
+   ========================================================================== */
+.lux-inq-section {
+  background: #f5f2eb;
+  padding: 88px 0;
+  border-top: 1px solid #e6e0d5;
+}
+
+.lux-inq-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.lux-inq-lead {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #544f47;
+  margin: 0 0 26px;
+  max-width: 440px;
+}
+
+.lux-contact-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lux-contact-row {
+  background: #ffffff;
+  border: 1px solid #e4ded3;
+  border-left: 3px solid #c5a47e;
+  padding: 14px 18px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lux-contact-row:hover {
+  transform: translateX(4px);
+  box-shadow: 0 10px 24px rgba(20, 20, 20, 0.05);
+}
+
+.lux-contact-row > span {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #9e7d56;
+  margin-bottom: 4px;
+}
+
+.lux-contact-row p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #141414;
+}
+
+.lux-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lux-contact-links a,
+.lux-mail-link {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #141414;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(197, 164, 126, 0.6);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.lux-contact-links a:hover,
+.lux-mail-link:hover {
+  color: #9e7d56;
+  border-color: #9e7d56;
+}
+
+.lux-inq-wa-wrap {
+  margin-top: 20px;
+}
+
+.lux-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  background: #141414;
+  color: #ffffff;
+  border: 1px solid #141414;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.lux-wa-btn:hover {
+  background: #c5a47e;
+  border-color: #c5a47e;
+  transform: translateY(-2px);
+}
+
+/* Right Architectural Panel */
+.lux-inq-panel {
+  background: #ffffff;
+  border: 1px solid #e4ded3;
+  border-top: 3px solid #c5a47e;
+  padding: 38px 40px;
+  box-shadow: 0 24px 56px rgba(20, 20, 20, 0.06);
+}
+
+.lux-panel-head {
+  margin-bottom: 22px;
+}
+
+.lux-panel-head h3 {
+  margin: 0 0 4px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: #141414;
+}
+
+.lux-panel-head p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #6b665f;
+}
+
+.lux-inq-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lux-topic-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lux-topic-pill {
+  padding: 7px 14px;
+  border: 1px solid #ded8cc;
+  background: #faf9f6;
+  color: #544f47;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lux-topic-pill:hover {
+  border-color: #c5a47e;
+  color: #141414;
+}
+
+.lux-topic-pill.active {
+  background: #c5a47e;
+  border-color: #c5a47e;
+  color: #ffffff;
+}
+
+.lux-form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.lux-field label {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #9e7d56;
+  margin-bottom: 6px;
+}
+
+.lux-field input,
+.lux-field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.92rem;
+  color: #141414;
+  background: #faf9f6;
+  border: 1px solid #e2dcd0;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.lux-field input:focus,
+.lux-field textarea:focus {
+  border-color: #c5a47e;
+  background: #ffffff;
+}
+
+.lux-submit-btn {
+  width: 100%;
+  padding: 14px 24px;
+  border: none;
+  background: #c5a47e;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.lux-submit-btn:hover {
+  background: #141414;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 960px) {
+  .lux-inq-section {
+    padding: 52px 0;
+  }
+
+  .lux-inq-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .lux-inq-panel {
+    padding: 26px 20px;
+  }
+
+  .lux-form-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .lux-field input,
+  .lux-field textarea {
+    font-size: 16px;
+  }
+}
+
+
+/* ==========================================================================
+   EXECUTIVE LAB-GLASS PARTNERSHIP & INQUIRY SECTION (MATCHING SCREENSHOT)
+   ========================================================================== */
+.exec-inq-section {
+  position: relative;
+  overflow: hidden;
+  padding: 76px 0;
+  background: #141917;
+}
+
+.exec-inq-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+  z-index: 0;
+}
+
+.exec-inq-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    95deg,
+    rgba(16, 28, 24, 0.92) 0%,
+    rgba(18, 26, 23, 0.78) 52%,
+    rgba(22, 24, 22, 0.68) 100%
+  );
+  z-index: 1;
+}
+
+.exec-inq-container {
+  position: relative;
+  z-index: 2;
+}
+
+.exec-inq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.exec-kicker-pill {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(197, 164, 126, 0.16);
+  border: 1px solid rgba(197, 164, 126, 0.45);
+  color: #e3c8a4;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin-bottom: 14px;
+}
+
+.exec-inq-title {
+  margin: 0 0 10px;
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: #e9d4b5;
+  line-height: 1.08;
+}
+
+.exec-inq-sub {
+  margin: 0 0 18px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 470px;
+}
+
+.exec-trust-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.exec-trust-chips span {
+  padding: 5px 11px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.exec-glass-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exec-glass-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.exec-glass-card:hover {
+  border-color: rgba(227, 200, 164, 0.55);
+  transform: translateX(3px);
+}
+
+.exec-glass-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: rgba(197, 164, 126, 0.18);
+  color: #e3c8a4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+.exec-glass-card small {
+  display: block;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.62);
+  margin-bottom: 3px;
+}
+
+.exec-glass-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #ffffff;
+}
+
+.exec-glass-card a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.exec-glass-card a:hover {
+  color: #e3c8a4;
+}
+
+.exec-phone-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.exec-live-note {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #4ade80;
+}
+
+.exec-left-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.exec-wa-pill {
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(74, 222, 128, 0.55);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.25s ease;
+}
+
+.exec-wa-pill:hover {
+  background: #16a34a;
+  border-color: #16a34a;
+}
+
+.exec-ghost-pill {
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.exec-ghost-pill:hover {
+  background: #ffffff;
+  color: #141414;
+}
+
+/* Right Elevated White Card */
+.exec-inq-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 32px 34px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.3);
+}
+
+.exec-card-head h3 {
+  margin: 0 0 4px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #141414;
+}
+
+.exec-card-head p {
+  margin: 0 0 18px;
+  font-size: 0.84rem;
+  color: #6b665f;
+}
+
+.exec-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.exec-topic-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.exec-topic-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #e2dcd0;
+  background: #faf9f6;
+  color: #544f47;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.exec-topic-pill.active {
+  background: #c58246;
+  border-color: #c58246;
+  color: #ffffff;
+}
+
+.exec-form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.exec-field label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #2c2925;
+  margin-bottom: 5px;
+}
+
+.exec-field input,
+.exec-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e0dad0;
+  background: #faf9f6;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.88rem;
+  color: #141414;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.exec-field input:focus,
+.exec-field textarea:focus {
+  border-color: #c58246;
+  background: #ffffff;
+}
+
+.exec-phone-input {
+  display: flex;
+  align-items: center;
+  border: 1px solid #e0dad0;
+  border-radius: 8px;
+  background: #faf9f6;
+  overflow: hidden;
+}
+
+.exec-prefix {
+  padding: 10px 10px 10px 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #544f47;
+  border-right: 1px solid #e0dad0;
+}
+
+.exec-phone-input input {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.exec-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #faf5ef;
+  border: 1px solid #efe4d6;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #2c2925;
+  cursor: pointer;
+}
+
+.exec-checkbox-row input {
+  accent-color: #c58246;
+  width: 16px;
+  height: 16px;
+}
+
+.exec-submit-btn {
+  width: 100%;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #c58246;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.exec-submit-btn:hover {
+  background: #a66932;
+  transform: translateY(-1px);
+}
+
+.exec-trust-foot {
+  margin: 2px 0 0;
+  text-align: center;
+  font-size: 0.72rem;
+  color: #7c7770;
+}
+
+@media (max-width: 960px) {
+  .exec-inq-section {
+    padding: 52px 0;
+  }
+
+  .exec-inq-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .exec-inq-card {
+    padding: 24px 18px;
+  }
+
+  .exec-form-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .exec-field input,
+  .exec-field textarea {
+    font-size: 16px;
+  }
+}
+
+
+/* High-Contrast Crisp 3D Glass Colors for Footer "Surya Lab" */
+.saf-footer-3d-glass-wrap {
+  padding: 20px 16px 38px !important;
+}
+
+.saf-footer-3d-glass {
+  line-height: 1.08 !important;
+}
+
+.footer .saf-footer-3d-glass .saf-3d-surya {
+  background: linear-gradient(
+    120deg,
+    rgba(166, 124, 78, 0.92) 0%,
+    rgba(235, 212, 178, 0.96) 42%,
+    rgba(184, 142, 94, 0.95) 66%,
+    rgba(140, 98, 54, 0.92) 100%
+  ) !important;
+  background-size: 220% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-stroke: 0 !important;
+  filter: drop-shadow(0 2px 0 rgba(166, 124, 78, 0.35))
+    drop-shadow(0 6px 0 rgba(140, 98, 54, 0.18))
+    drop-shadow(0 16px 28px rgba(20, 20, 20, 0.14)) !important;
+}
+
+.footer .saf-footer-3d-glass .saf-3d-lab {
+  background: linear-gradient(
+    120deg,
+    rgba(24, 23, 21, 0.86) 0%,
+    rgba(128, 122, 114, 0.92) 42%,
+    rgba(28, 27, 25, 0.88) 66%,
+    rgba(16, 16, 16, 0.94) 100%
+  ) !important;
+  background-size: 220% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-stroke: 0 !important;
+  filter: drop-shadow(0 2px 0 rgba(20, 20, 20, 0.22))
+    drop-shadow(0 6px 0 rgba(20, 20, 20, 0.12))
+    drop-shadow(0 16px 28px rgba(20, 20, 20, 0.18)) !important;
+}

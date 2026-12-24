@@ -8321,3 +8321,1051 @@ body,
   background: #b89365 !important;
   border-color: #b89365 !important;
 }
+
+
+/* Keep "Surya Lab" letters straight & upright (no 3D tilt) */
+.saf-footer-3d-glass {
+  transform: none !important;
+  animation: none !important;
+}
+
+
+/* ==========================================================================
+   DARK ONYX ARCHITECTURAL FOOTER MATCHING "START A PARTNERSHIP" THEME
+   ========================================================================== */
+.saf-min-footer {
+  background: linear-gradient(180deg, #1b1a18 0%, #141413 100%) !important;
+  border-top: 1px solid rgba(197, 164, 126, 0.32) !important;
+  color: rgba(255, 255, 255, 0.84) !important;
+}
+
+.saf-footer-logo {
+  background: rgba(255, 255, 255, 0.94);
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+.saf-footer-tagline,
+.saf-footer-contact li,
+.saf-min-footer p,
+.saf-min-footer li,
+.saf-min-footer a,
+.saf-min-footer .footer-bottom,
+.saf-min-footer .footer-bottom span,
+.saf-min-footer .footer-bottom a {
+  color: rgba(255, 255, 255, 0.74) !important;
+}
+
+.saf-min-footer a:hover {
+  color: #e3c8a4 !important;
+}
+
+.saf-min-footer h4 {
+  color: #e3c8a4 !important;
+}
+
+.saf-min-footer strong,
+.saf-min-footer b {
+  color: #ffffff !important;
+}
+
+.saf-footer-mail {
+  color: #e3c8a4 !important;
+  border-bottom-color: rgba(227, 200, 164, 0.5) !important;
+}
+
+.saf-min-footer .footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Crisp Champagne Gold + Silver-White 3D Glass "Surya Lab" on Dark Onyx */
+.footer.saf-min-footer .saf-footer-3d-glass .saf-3d-surya {
+  background: linear-gradient(
+    120deg,
+    rgba(227, 200, 164, 0.94) 0%,
+    rgba(255, 246, 232, 0.98) 42%,
+    rgba(197, 164, 126, 0.95) 68%,
+    rgba(166, 133, 94, 0.92) 100%
+  ) !important;
+  background-size: 220% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  filter: drop-shadow(0 3px 0 rgba(140, 98, 54, 0.45))
+    drop-shadow(0 16px 30px rgba(0, 0, 0, 0.55)) !important;
+}
+
+.footer.saf-min-footer .saf-footer-3d-glass .saf-3d-lab {
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.88) 42%,
+    rgba(210, 206, 198, 0.55) 68%,
+    rgba(255, 255, 255, 0.42) 100%
+  ) !important;
+  background-size: 220% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.5))
+    drop-shadow(0 16px 30px rgba(0, 0, 0, 0.6)) !important;
+}
+
+
+/* ==========================================================================
+   COHESIVE SITE-WIDE ONYX (#181715), IVORY (#F5F2EB) & BRONZE (#C5A47E) RHYTHM
+   ========================================================================== */
+.saf-b2b-trust-strip {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e6e0d5 !important;
+}
+
+.saf-sol-section {
+  background: #f5f2eb !important;
+}
+
+.saf-proj-section {
+  background: #ffffff !important;
+}
+
+/* Deep Architectural Onyx Band for Eco-Conscious Video Section */
+.saf-video-split-section {
+  background: linear-gradient(180deg, #1b1a18 0%, #141413 100%) !important;
+  border-top: 1px solid rgba(197, 164, 126, 0.28) !important;
+  border-bottom: 1px solid rgba(197, 164, 126, 0.28) !important;
+  color: #ffffff !important;
+}
+
+.saf-video-split-section .saf-dot-kicker {
+  color: #e3c8a4 !important;
+}
+
+.saf-video-split-section .saf-cond-heading {
+  color: #ffffff !important;
+}
+
+.saf-video-split-section .saf-gold {
+  color: #e3c8a4 !important;
+}
+
+.saf-video-split-section .saf-video-p {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.saf-video-split-section .saf-video-specs {
+  border-top-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.saf-video-split-section .saf-video-spec-row {
+  border-bottom-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.saf-video-split-section .saf-video-spec-row span {
+  color: #e3c8a4 !important;
+}
+
+.saf-video-split-section .saf-video-spec-row strong {
+  color: #ffffff !important;
+}
+
+.saf-video-split-section .saf-video-spec-row small {
+  color: rgba(255, 255, 255, 0.68) !important;
+}
+
+.saf-video-split-section .saf-btn-dark-outline {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.saf-video-split-section .saf-btn-dark-outline:hover {
+  background: #ffffff !important;
+  color: #141414 !important;
+  border-color: #ffffff !important;
+}
+
+.saf-video-split-section .saf-video-box {
+  border: 1px solid rgba(197, 164, 126, 0.35);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
+}
+
+.b2b-pillars-section {
+  background: #f5f2eb !important;
+}
+
+
+/* ==========================================================================
+   REFINED PREMIUM PALETTE: REPLACE HEAVY BLACK WITH DEEP SLATE (#222C38) & IVORY
+   ========================================================================== */
+/* Bright, Clean White Eco-Conscious Video Section (No Black Band) */
+.saf-video-split-section {
+  background: #ffffff !important;
+  border-top: 1px solid #ece7de !important;
+  border-bottom: 1px solid #ece7de !important;
+  color: #1e293b !important;
+}
+
+.saf-video-split-section .saf-dot-kicker {
+  color: #9e7d56 !important;
+}
+
+.saf-video-split-section .saf-cond-heading {
+  color: #1e293b !important;
+}
+
+.saf-video-split-section .saf-gold {
+  color: #b89365 !important;
+}
+
+.saf-video-split-section .saf-video-p {
+  color: #4b5563 !important;
+}
+
+.saf-video-split-section .saf-video-specs {
+  border-top-color: #e6e0d5 !important;
+}
+
+.saf-video-split-section .saf-video-spec-row {
+  border-bottom-color: #e6e0d5 !important;
+}
+
+.saf-video-split-section .saf-video-spec-row span {
+  color: #b89365 !important;
+}
+
+.saf-video-split-section .saf-video-spec-row strong {
+  color: #1e293b !important;
+}
+
+.saf-video-split-section .saf-video-spec-row small {
+  color: #64748b !important;
+}
+
+.saf-video-split-section .saf-btn-dark-outline {
+  color: #1e293b !important;
+  border-color: #cbd5e1 !important;
+}
+
+.saf-video-split-section .saf-btn-dark-outline:hover {
+  background: #222c38 !important;
+  color: #ffffff !important;
+  border-color: #222c38 !important;
+}
+
+.saf-video-split-section .saf-video-box {
+  border: 1px solid #e6e0d5 !important;
+  box-shadow: 0 22px 50px rgba(30, 41, 59, 0.1) !important;
+}
+
+/* Deep Architectural Slate (#222C38) for Partnership & Contact Panels (Not Harsh Black) */
+.exec-inq-section {
+  background: #222c38 !important;
+}
+
+.exec-inq-scrim {
+  background: linear-gradient(
+    95deg,
+    rgba(28, 38, 50, 0.9) 0%,
+    rgba(34, 44, 56, 0.78) 52%,
+    rgba(38, 48, 60, 0.64) 100%
+  ) !important;
+}
+
+.contact-panel {
+  background: #222c38 !important;
+}
+
+.exec-submit-btn:hover {
+  background: #222c38 !important;
+}
+
+/* Airy Warm Stone Footer (#F4F1EA) with Champagne Gold & Deep Slate 3D "Surya Lab" */
+.saf-min-footer {
+  background: #f4f1ea !important;
+  border-top: 1px solid #e4ded3 !important;
+  color: #334155 !important;
+}
+
+.saf-footer-logo {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.saf-footer-tagline,
+.saf-footer-contact li,
+.saf-min-footer p,
+.saf-min-footer li,
+.saf-min-footer a,
+.saf-min-footer .footer-bottom,
+.saf-min-footer .footer-bottom span,
+.saf-min-footer .footer-bottom a {
+  color: #475569 !important;
+}
+
+.saf-min-footer a:hover {
+  color: #9e7d56 !important;
+}
+
+.saf-min-footer h4 {
+  color: #9e7d56 !important;
+}
+
+.saf-min-footer strong,
+.saf-min-footer b {
+  color: #1e293b !important;
+}
+
+.saf-footer-mail {
+  color: #9e7d56 !important;
+  border-bottom-color: rgba(184, 147, 101, 0.5) !important;
+}
+
+.saf-min-footer .footer-bottom {
+  border-top: 1px solid #e2dcd0 !important;
+}
+
+.footer.saf-min-footer .saf-footer-3d-glass .saf-3d-surya {
+  background: linear-gradient(
+    120deg,
+    rgba(166, 124, 78, 0.94) 0%,
+    rgba(235, 212, 178, 0.98) 42%,
+    rgba(184, 142, 94, 0.95) 66%,
+    rgba(140, 98, 54, 0.92) 100%
+  ) !important;
+  background-size: 220% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  filter: drop-shadow(0 2px 0 rgba(166, 124, 78, 0.35))
+    drop-shadow(0 14px 24px rgba(30, 41, 59, 0.12)) !important;
+}
+
+.footer.saf-min-footer .saf-footer-3d-glass .saf-3d-lab {
+  background: linear-gradient(
+    120deg,
+    rgba(34, 44, 56, 0.88) 0%,
+    rgba(100, 116, 139, 0.92) 42%,
+    rgba(34, 44, 56, 0.9) 66%,
+    rgba(24, 34, 46, 0.94) 100%
+  ) !important;
+  background-size: 220% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  filter: drop-shadow(0 2px 0 rgba(30, 41, 59, 0.2))
+    drop-shadow(0 14px 24px rgba(30, 41, 59, 0.16)) !important;
+}
+
+
+/* ==========================================================================
+   SEAMLESS DEEP SLATE (#222C38) + CHAMPAGNE GOLD (#E3C8A4) FOOTER MATCHING INQUIRY
+   ========================================================================== */
+.saf-min-footer {
+  background: linear-gradient(180deg, #222c38 0%, #1b2430 100%) !important;
+  border-top: 1px solid rgba(227, 200, 164, 0.25) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.saf-footer-logo {
+  background: rgba(255, 255, 255, 0.94) !important;
+  padding: 6px 12px !important;
+  border-radius: 8px;
+}
+
+.saf-footer-tagline,
+.saf-footer-contact li,
+.saf-min-footer p,
+.saf-min-footer li,
+.saf-min-footer a,
+.saf-min-footer .footer-bottom,
+.saf-min-footer .footer-bottom span,
+.saf-min-footer .footer-bottom a {
+  color: rgba(226, 232, 240, 0.8) !important;
+}
+
+.saf-min-footer a:hover {
+  color: #e3c8a4 !important;
+}
+
+.saf-min-footer h4 {
+  color: #e3c8a4 !important;
+}
+
+.saf-min-footer strong,
+.saf-min-footer b {
+  color: #ffffff !important;
+}
+
+.saf-footer-mail {
+  color: #e3c8a4 !important;
+  border-bottom-color: rgba(227, 200, 164, 0.5) !important;
+}
+
+.saf-min-footer .footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+.footer.saf-min-footer .saf-footer-3d-glass .saf-3d-surya {
+  background: linear-gradient(
+    120deg,
+    rgba(227, 200, 164, 0.95) 0%,
+    rgba(255, 246, 232, 0.98) 42%,
+    rgba(197, 164, 126, 0.95) 68%,
+    rgba(166, 133, 94, 0.92) 100%
+  ) !important;
+  background-size: 220% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  filter: drop-shadow(0 3px 0 rgba(140, 98, 54, 0.42))
+    drop-shadow(0 14px 28px rgba(10, 16, 24, 0.45)) !important;
+}
+
+.footer.saf-min-footer .saf-footer-3d-glass .saf-3d-lab {
+  background: linear-gradient(
+    120deg,
+    rgba(226, 232, 240, 0.45) 0%,
+    rgba(255, 255, 255, 0.92) 42%,
+    rgba(203, 213, 225, 0.62) 68%,
+    rgba(226, 232, 240, 0.48) 100%
+  ) !important;
+  background-size: 220% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  filter: drop-shadow(0 3px 0 rgba(15, 23, 42, 0.45))
+    drop-shadow(0 14px 28px rgba(10, 16, 24, 0.5)) !important;
+}
+
+
+/* Restore Light Warm Stone (#F4F1EA) Footer Background */
+.saf-min-footer {
+  background: #f4f1ea !important;
+  border-top: 1px solid #e4ded3 !important;
+  color: #334155 !important;
+}
+
+.saf-footer-logo {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.saf-footer-tagline,
+.saf-footer-contact li,
+.saf-min-footer p,
+.saf-min-footer li,
+.saf-min-footer a,
+.saf-min-footer .footer-bottom,
+.saf-min-footer .footer-bottom span,
+.saf-min-footer .footer-bottom a {
+  color: #475569 !important;
+}
+
+.saf-min-footer a:hover {
+  color: #9e7d56 !important;
+}
+
+.saf-min-footer h4 {
+  color: #9e7d56 !important;
+}
+
+.saf-min-footer strong,
+.saf-min-footer b {
+  color: #1e293b !important;
+}
+
+.saf-footer-mail {
+  color: #9e7d56 !important;
+  border-bottom-color: rgba(184, 147, 101, 0.5) !important;
+}
+
+.saf-min-footer .footer-bottom {
+  border-top: 1px solid #e2dcd0 !important;
+}
+
+.footer.saf-min-footer .saf-footer-3d-glass .saf-3d-surya {
+  background: linear-gradient(
+    120deg,
+    rgba(166, 124, 78, 0.94) 0%,
+    rgba(235, 212, 178, 0.98) 42%,
+    rgba(184, 142, 94, 0.95) 66%,
+    rgba(140, 98, 54, 0.92) 100%
+  ) !important;
+  background-size: 220% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  filter: drop-shadow(0 2px 0 rgba(166, 124, 78, 0.35))
+    drop-shadow(0 14px 24px rgba(30, 41, 59, 0.12)) !important;
+}
+
+.footer.saf-min-footer .saf-footer-3d-glass .saf-3d-lab {
+  background: linear-gradient(
+    120deg,
+    rgba(34, 44, 56, 0.88) 0%,
+    rgba(100, 116, 139, 0.92) 42%,
+    rgba(34, 44, 56, 0.9) 66%,
+    rgba(24, 34, 46, 0.94) 100%
+  ) !important;
+  background-size: 220% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  filter: drop-shadow(0 2px 0 rgba(30, 41, 59, 0.2))
+    drop-shadow(0 14px 24px rgba(30, 41, 59, 0.16)) !important;
+}
+
+
+/* ==========================================================================
+   LIGHT / DARK THEME TOGGLE BUTTON & FULL DARK THEME SUPPORT
+   ========================================================================== */
+.saf-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+  transition: all 0.25s ease;
+}
+
+.saf-theme-toggle:hover {
+  border-color: #e3c8a4;
+  color: #e3c8a4;
+}
+
+.corp-navbar.scrolled .saf-theme-toggle,
+.corp-navbar:not(.nav-home-overlay) .saf-theme-toggle {
+  background: #faf9f6;
+  color: #1e293b;
+  border-color: #d8d1c5;
+}
+
+.corp-navbar.scrolled .saf-theme-toggle:hover,
+.corp-navbar:not(.nav-home-overlay) .saf-theme-toggle:hover {
+  border-color: #c5a47e;
+  color: #9e7d56;
+}
+
+/* Dark Theme Overrides */
+html[data-theme='dark'] body,
+html[data-theme='dark'] .app-shell,
+html[data-theme='dark'] .saf-vid-hero {
+  background: #141920 !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-theme='dark'] .corp-navbar.scrolled,
+html[data-theme='dark'] .corp-navbar:not(.nav-home-overlay) {
+  background: rgba(20, 25, 32, 0.94) !important;
+  border-bottom-color: rgba(227, 200, 164, 0.2) !important;
+}
+
+html[data-theme='dark'] .corp-navbar.scrolled .corp-nav-desktop a,
+html[data-theme='dark'] .corp-navbar:not(.nav-home-overlay) .corp-nav-desktop a,
+html[data-theme='dark'] .corp-navbar.scrolled .corp-mobile-toggle,
+html[data-theme='dark'] .corp-navbar:not(.nav-home-overlay) .corp-mobile-toggle {
+  color: #f1f5f9 !important;
+}
+
+html[data-theme='dark'] .corp-navbar.scrolled .saf-theme-toggle,
+html[data-theme='dark'] .corp-navbar:not(.nav-home-overlay) .saf-theme-toggle,
+html[data-theme='dark'] .corp-navbar.scrolled .unilever-search-btn,
+html[data-theme='dark'] .corp-navbar:not(.nav-home-overlay) .unilever-search-btn {
+  background: #1e2631 !important;
+  color: #e3c8a4 !important;
+  border-color: rgba(227, 200, 164, 0.3) !important;
+}
+
+html[data-theme='dark'] .corp-nav-mobile {
+  background: #141920 !important;
+  border-top-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html[data-theme='dark'] .corp-nav-mobile a {
+  color: #f1f5f9 !important;
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html[data-theme='dark'] .saf-b2b-trust-strip,
+html[data-theme='dark'] .saf-proj-section,
+html[data-theme='dark'] .saf-video-split-section,
+html[data-theme='dark'] .page-banner,
+html[data-theme='dark'] .section-stone,
+html[data-theme='dark'] .section-purpose-dark,
+html[data-theme='dark'] .unilever-news-section,
+html[data-theme='dark'] .brands-editorial-section,
+html[data-theme='dark'] .lab-gallery-section {
+  background: #161c24 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-theme='dark'] .saf-sol-section,
+html[data-theme='dark'] .b2b-pillars-section,
+html[data-theme='dark'] .saf-min-footer {
+  background: #1b222c !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme='dark'] .saf-cond-heading,
+html[data-theme='dark'] .saf-b2b-stat strong,
+html[data-theme='dark'] .saf-video-split-section .saf-cond-heading,
+html[data-theme='dark'] .saf-video-split-section .saf-video-spec-row strong,
+html[data-theme='dark'] .page-banner .display-heading,
+html[data-theme='dark'] .page-banner .display-heading .serif,
+html[data-theme='dark'] .section-purpose-dark .display-heading,
+html[data-theme='dark'] .b2b-prod-body h3,
+html[data-theme='dark'] .b2b-card h3,
+html[data-theme='dark'] .saf-min-footer strong {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+html[data-theme='dark'] .saf-dot-kicker,
+html[data-theme='dark'] .saf-gold,
+html[data-theme='dark'] .saf-b2b-stat span,
+html[data-theme='dark'] .saf-proj-lead,
+html[data-theme='dark'] .saf-video-split-section .saf-video-p,
+html[data-theme='dark'] .saf-video-split-section .saf-video-spec-row small,
+html[data-theme='dark'] .b2b-prod-cat,
+html[data-theme='dark'] .b2b-card p,
+html[data-theme='dark'] .page-banner .lead-copy,
+html[data-theme='dark'] .saf-min-footer p,
+html[data-theme='dark'] .saf-min-footer li,
+html[data-theme='dark'] .saf-min-footer a,
+html[data-theme='dark'] .saf-min-footer .footer-bottom,
+html[data-theme='dark'] .saf-min-footer .footer-bottom span {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme='dark'] .saf-gold,
+html[data-theme='dark'] .saf-video-split-section .saf-gold,
+html[data-theme='dark'] .saf-video-split-section .saf-dot-kicker,
+html[data-theme='dark'] .saf-video-split-section .saf-video-spec-row span,
+html[data-theme='dark'] .saf-min-footer h4,
+html[data-theme='dark'] .saf-footer-mail {
+  color: #e3c8a4 !important;
+}
+
+html[data-theme='dark'] .b2b-prod-card,
+html[data-theme='dark'] .b2b-card,
+html[data-theme='dark'] .catalogue-controls,
+html[data-theme='dark'] .catalogue-card,
+html[data-theme='dark'] .unilever-pillar-btn,
+html[data-theme='dark'] .unilever-impact-strip,
+html[data-theme='dark'] .unilever-news-card,
+html[data-theme='dark'] .lab-tile,
+html[data-theme='dark'] .brand-pill-card,
+html[data-theme='dark'] .inquiry-panel,
+html[data-theme='dark'] .exec-inq-card,
+html[data-theme='dark'] .unilever-story-modal,
+html[data-theme='dark'] .unilever-search-box {
+  background: #1e2631 !important;
+  border-color: rgba(227, 200, 164, 0.22) !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-theme='dark'] .b2b-prod-body,
+html[data-theme='dark'] .b2b-prod-foot,
+html[data-theme='dark'] .saf-video-specs,
+html[data-theme='dark'] .saf-video-spec-row,
+html[data-theme='dark'] .saf-proj-kicker-col,
+html[data-theme='dark'] .saf-min-footer .footer-bottom {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html[data-theme='dark'] .b2b-prod-link,
+html[data-theme='dark'] .b2b-prod-quote,
+html[data-theme='dark'] .b2b-card-link,
+html[data-theme='dark'] .saf-tab-link,
+html[data-theme='dark'] .saf-tab-btn,
+html[data-theme='dark'] .exec-card-head h3,
+html[data-theme='dark'] .exec-field label,
+html[data-theme='dark'] .exec-checkbox-row {
+  color: #f1f5f9 !important;
+}
+
+html[data-theme='dark'] .saf-proj-select,
+html[data-theme='dark'] .exec-field input,
+html[data-theme='dark'] .exec-field textarea,
+html[data-theme='dark'] .exec-phone-input,
+html[data-theme='dark'] .exec-topic-pill,
+html[data-theme='dark'] .inquiry-panel input,
+html[data-theme='dark'] .inquiry-panel select,
+html[data-theme='dark'] .inquiry-panel textarea {
+  background: #141920 !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-theme='dark'] .exec-checkbox-row {
+  background: #141920 !important;
+  border-color: rgba(227, 200, 164, 0.25) !important;
+}
+
+html[data-theme='dark'] .saf-btn-dark-outline,
+html[data-theme='dark'] .saf-video-split-section .saf-btn-dark-outline {
+  color: #f1f5f9 !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+html[data-theme='dark'] .saf-footer-logo {
+  background: rgba(255, 255, 255, 0.94) !important;
+  padding: 6px 12px !important;
+  border-radius: 8px;
+}
+
+html[data-theme='dark'] .footer.saf-min-footer .saf-footer-3d-glass .saf-3d-lab {
+  background: linear-gradient(
+    120deg,
+    rgba(226, 232, 240, 0.45) 0%,
+    rgba(255, 255, 255, 0.94) 42%,
+    rgba(203, 213, 225, 0.65) 68%,
+    rgba(226, 232, 240, 0.48) 100%
+  ) !important;
+  background-size: 220% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+
+@media (max-width: 680px) {
+  .saf-theme-toggle span {
+    display: none;
+  }
+
+  .saf-theme-toggle {
+    padding: 8px 10px;
+  }
+}
+
+
+/* ==========================================================================
+   COOL ANIMATED SLIDING PILL DARK / LIGHT THEME SWITCH
+   ========================================================================== */
+.saf-theme-switch {
+  position: relative;
+  width: 58px;
+  height: 30px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(227, 200, 164, 0.55);
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.saf-theme-switch:hover {
+  border-color: #c5a47e;
+  box-shadow: 0 4px 14px rgba(197, 164, 126, 0.28);
+}
+
+.corp-navbar.scrolled .saf-theme-switch,
+.corp-navbar:not(.nav-home-overlay) .saf-theme-switch {
+  background: #f3efe7;
+  border-color: #d8d1c5;
+}
+
+.saf-theme-switch.is-dark {
+  justify-content: flex-end;
+  background: #1e2631 !important;
+  border-color: rgba(227, 200, 164, 0.55) !important;
+}
+
+.saf-switch-stars {
+  position: absolute;
+  left: 9px;
+  font-size: 0.68rem;
+  color: #e3c8a4;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.saf-theme-switch.is-dark .saf-switch-stars {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.saf-switch-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #c5a47e;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  z-index: 1;
+}
+
+.saf-theme-switch.is-dark .saf-switch-thumb {
+  background: #e3c8a4;
+  color: #141920;
+}
+
+
+/* Sleek Circular Search Icon Button Matching Theme Switch & Pill CTA */
+.unilever-search-btn {
+  width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease !important;
+}
+
+.unilever-search-btn:hover {
+  transform: scale(1.06);
+  border-color: #c5a47e !important;
+}
+
+
+/* ==========================================================================
+   COMPREHENSIVE DARK THEME TEXT CONTRAST & READABILITY FIX
+   ========================================================================== */
+html[data-theme='dark'] .saf-min-footer strong,
+html[data-theme='dark'] .saf-min-footer b,
+html[data-theme='dark'] .saf-min-footer .saf-footer-contact strong {
+  color: #ffffff !important;
+}
+
+html[data-theme='dark'] .saf-min-footer h4,
+html[data-theme='dark'] .saf-min-footer .saf-footer-mail {
+  color: #e3c8a4 !important;
+}
+
+html[data-theme='dark'] .saf-min-footer p,
+html[data-theme='dark'] .saf-min-footer li,
+html[data-theme='dark'] .saf-min-footer a,
+html[data-theme='dark'] .saf-min-footer .footer-bottom,
+html[data-theme='dark'] .saf-min-footer .footer-bottom span,
+html[data-theme='dark'] .saf-min-footer .footer-bottom a {
+  color: #cbd5e1 !important;
+}
+
+/* Catalogue & Inner Pages Dark Contrast */
+html[data-theme='dark'] .catalogue-card-head {
+  background: #141920 !important;
+  border-bottom-color: rgba(227, 200, 164, 0.22) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme='dark'] .catalogue-card-head h3,
+html[data-theme='dark'] .catalogue-card-head span {
+  color: #ffffff !important;
+}
+
+html[data-theme='dark'] .catalogue-item-row,
+html[data-theme='dark'] .catalogue-item {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-theme='dark'] .catalogue-item-name,
+html[data-theme='dark'] .catalogue-item strong,
+html[data-theme='dark'] .catalogue-item h4,
+html[data-theme='dark'] .catalogue-header h2,
+html[data-theme='dark'] .unilever-pillar-btn h3,
+html[data-theme='dark'] .unilever-news-card h3,
+html[data-theme='dark'] .leader-editorial h3,
+html[data-theme='dark'] .pg-stat-box strong,
+html[data-theme='dark'] .inquiry-panel h3,
+html[data-theme='dark'] .inquiry-panel label,
+html[data-theme='dark'] .admin-panel-card h2,
+html[data-theme='dark'] .admin-panel-card h3,
+html[data-theme='dark'] .admin-panel-card label,
+html[data-theme='dark'] .unilever-story-modal h3,
+html[data-theme='dark'] .unilever-search-item {
+  color: #ffffff !important;
+}
+
+html[data-theme='dark'] .catalogue-item-sno,
+html[data-theme='dark'] .catalogue-header p,
+html[data-theme='dark'] .unilever-pillar-btn p,
+html[data-theme='dark'] .unilever-news-card p,
+html[data-theme='dark'] .leader-editorial p,
+html[data-theme='dark'] .pg-stat-box span,
+html[data-theme='dark'] .inquiry-panel p,
+html[data-theme='dark'] .unilever-story-modal p,
+html[data-theme='dark'] .exec-card-head p,
+html[data-theme='dark'] .exec-trust-foot {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme='dark'] .catalogue-search,
+html[data-theme='dark'] .catalogue-select,
+html[data-theme='dark'] .filter-tab:not(.active),
+html[data-theme='dark'] .cat-pill-tab:not(.active) {
+  background: #141920 !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+html[data-theme='dark'] .saf-tab-btn.active {
+  color: #e3c8a4 !important;
+  border-bottom-color: #e3c8a4 !important;
+}
+
+html[data-theme='dark'] .saf-tab-link,
+html[data-theme='dark'] .b2b-prod-link,
+html[data-theme='dark'] .b2b-card-link,
+html[data-theme='dark'] .unilever-text-link {
+  color: #e3c8a4 !important;
+}
+
+html[data-theme='dark'] input::placeholder,
+html[data-theme='dark'] textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+html[data-theme='dark'] .ai-chat-panel {
+  background: #1e2631 !important;
+  border-color: rgba(227, 200, 164, 0.25) !important;
+}
+
+html[data-theme='dark'] .ai-chat-head {
+  background: #141920 !important;
+  color: #ffffff !important;
+  border-bottom-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html[data-theme='dark'] .ai-msg.bot {
+  background: #141920 !important;
+  color: #f1f5f9 !important;
+}
+
+
+/* ==========================================================================
+   ROOT CSS VARIABLES & UNIVERSAL DARK-MODE TEXT CONTRAST FIX
+   ========================================================================== */
+html[data-theme='dark'] {
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --bg-primary: #141920;
+  --bg-secondary: #1e2631;
+  --surface: #1e2631;
+  --surface-alt: #161c24;
+  --border: rgba(255, 255, 255, 0.14);
+}
+
+html[data-theme='dark'] .catalogue-card .catalogue-item-row,
+html[data-theme='dark'] .catalogue-card .catalogue-item-row div,
+html[data-theme='dark'] .catalogue-card .catalogue-item-title,
+html[data-theme='dark'] .catalogue-card .catalogue-row-name,
+html[data-theme='dark'] .catalogue-card h4,
+html[data-theme='dark'] .catalogue-card p,
+html[data-theme='dark'] .catalogue-card td,
+html[data-theme='dark'] .catalogue-card th,
+html[data-theme='dark'] .page-banner *,
+html[data-theme='dark'] .section-stone h1,
+html[data-theme='dark'] .section-stone h2,
+html[data-theme='dark'] .section-stone h3,
+html[data-theme='dark'] .section-stone h4,
+html[data-theme='dark'] .section-stone p,
+html[data-theme='dark'] .section-stone label,
+html[data-theme='dark'] .section-stone li {
+  color: #f1f5f9 !important;
+}
+
+html[data-theme='dark'] .catalogue-card .catalogue-item-sno,
+html[data-theme='dark'] .catalogue-card .catalogue-sno,
+html[data-theme='dark'] .section-stone .lead-copy,
+html[data-theme='dark'] .page-banner .lead-copy {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme='dark'] .page-banner .kicker,
+html[data-theme='dark'] .section-stone .kicker,
+html[data-theme='dark'] .catalogue-card .catalogue-view-link {
+  color: #e3c8a4 !important;
+}
+
+
+/* Exact ProductCatalogue.jsx Dark-Mode Classes (.item-name, .item-sno, .catalogue-row) */
+html[data-theme='dark'] .catalogue-card .item-name {
+  color: #ffffff !important;
+}
+
+html[data-theme='dark'] .catalogue-card .item-sno {
+  color: #94a3b8 !important;
+}
+
+html[data-theme='dark'] .catalogue-row {
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html[data-theme='dark'] .catalogue-row:hover {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+
+/* ==========================================================================
+   REFINED FROSTED-GLASS EFFECT IN BOTH LIGHT & DARK THEMES
+   ========================================================================== */
+html:not([data-theme='dark']) .b2b-prod-card,
+html:not([data-theme='dark']) .b2b-card,
+html:not([data-theme='dark']) .catalogue-card,
+html:not([data-theme='dark']) .catalogue-controls,
+html:not([data-theme='dark']) .inquiry-panel,
+html:not([data-theme='dark']) .unilever-pillar-btn,
+html:not([data-theme='dark']) .unilever-impact-strip,
+html:not([data-theme='dark']) .unilever-news-card,
+html:not([data-theme='dark']) .brand-pill-card,
+html:not([data-theme='dark']) .ai-chat-panel,
+html:not([data-theme='dark']) .unilever-story-modal {
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(197, 164, 126, 0.28) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 12px 32px rgba(30, 41, 59, 0.05) !important;
+}
+
+html:not([data-theme='dark']) .saf-b2b-trust-strip {
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+html:not([data-theme='dark']) .exec-inq-card {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+}
+
+html[data-theme='dark'] .b2b-prod-card,
+html[data-theme='dark'] .b2b-card,
+html[data-theme='dark'] .catalogue-card,
+html[data-theme='dark'] .catalogue-controls,
+html[data-theme='dark'] .inquiry-panel,
+html[data-theme='dark'] .unilever-pillar-btn,
+html[data-theme='dark'] .unilever-impact-strip,
+html[data-theme='dark'] .unilever-news-card,
+html[data-theme='dark'] .brand-pill-card,
+html[data-theme='dark'] .ai-chat-panel,
+html[data-theme='dark'] .unilever-story-modal,
+html[data-theme='dark'] .exec-inq-card {
+  background: rgba(30, 38, 49, 0.72) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(227, 200, 164, 0.24) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 14px 36px rgba(0, 0, 0, 0.28) !important;
+}
+
+html[data-theme='dark'] .saf-b2b-trust-strip {
+  background: rgba(22, 28, 36, 0.82) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+}

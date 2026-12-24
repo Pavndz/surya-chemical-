@@ -67,20 +67,9 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-
-        <div className="footer-bottom">
-          <span>&copy; {new Date().getFullYear()} Surya Labs • Surya Group.</span>
-          <div className="footer-bottom-links">
-            <Link to="/solutions">Portfolio</Link>
-            <span>•</span>
-            <Link to="/science">Quality</Link>
-            <span>•</span>
-            <span>Bhopal 462023</span>
-          </div>
-        </div>
       </div>
 
-      {/* Giant Animated 3D Glass "Surya Lab" Wordmark (Top-to-Bottom Drop) */}
+      {/* Giant Animated 3D Glass "Surya Lab" Wordmark (Above Copyright Bar) */}
       <motion.div
         className="saf-footer-3d-glass-wrap"
         aria-hidden="true"
@@ -94,16 +83,14 @@ export default function Footer() {
               key={`fs-${idx}`}
               className="saf-3d-surya saf-intro-char"
               variants={{
-                hidden: { opacity: 0, y: -95, rotateX: 45, scale: 0.9 },
+                hidden: { opacity: 0, y: -95 },
                 visible: {
                   opacity: 1,
                   y: 0,
-                  rotateX: 8,
-                  scale: 1,
                   transition: {
                     type: 'spring',
                     stiffness: 260,
-                    damping: 16,
+                    damping: 18,
                     delay: idx * 0.09,
                   },
                 },
@@ -118,16 +105,14 @@ export default function Footer() {
               key={`fl-${idx}`}
               className="saf-3d-lab saf-intro-char"
               variants={{
-                hidden: { opacity: 0, y: -95, rotateX: 45, scale: 0.9 },
+                hidden: { opacity: 0, y: -95 },
                 visible: {
                   opacity: 1,
                   y: 0,
-                  rotateX: 8,
-                  scale: 1,
                   transition: {
                     type: 'spring',
                     stiffness: 260,
-                    damping: 16,
+                    damping: 18,
                     delay: (FOOTER_SURYA.length + idx) * 0.09,
                   },
                 },
@@ -138,6 +123,19 @@ export default function Footer() {
           ))}
         </div>
       </motion.div>
+
+      <div className="container" style={{ paddingBottom: '22px' }}>
+        <div className="footer-bottom">
+          <span>&copy; {new Date().getFullYear()} Surya Labs • Surya Group.</span>
+          <div className="footer-bottom-links">
+            <Link to="/solutions">Portfolio</Link>
+            <span>•</span>
+            <Link to="/science">Quality</Link>
+            <span>•</span>
+            <span>Bhopal 462023</span>
+          </div>
+        </div>
+      </div>
     </footer>
   );
 }

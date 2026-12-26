@@ -54,6 +54,9 @@ export default function Hero() {
               key={s.title}
               src={s.photo}
               alt={s.title}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              fetchPriority={idx === 0 ? 'high' : 'auto'}
               className={`saf-vid-bg${idx === active ? ' active' : ''}`}
             />
           ))}

@@ -14275,3 +14275,254 @@ html[data-theme='dark'] .product-modal-actions .hero-solid-btn {
     padding-right: 16px !important;
   }
 }
+
+
+/* ==========================================================================
+   SERVICES PAGE — MANUFACTURING CAPABILITIES HERO BANNER
+   ========================================================================== */
+.saf-srv-hero {
+  position: relative;
+  min-height: 440px;
+  padding: 130px 0 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #141a22;
+}
+
+.saf-srv-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.saf-srv-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 17, 24, 0.72) 0%,
+    rgba(12, 17, 24, 0.54) 50%,
+    rgba(12, 17, 24, 0.82) 100%
+  );
+}
+
+.saf-srv-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.saf-srv-hero-title {
+  margin: 0 0 18px;
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #ffffff;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.saf-srv-glass-box {
+  max-width: 700px;
+  padding: 18px 26px;
+  border-radius: 14px;
+  background: rgba(14, 19, 26, 0.62);
+  border: 1px solid rgba(227, 200, 164, 0.28);
+  backdrop-filter: blur(10px);
+}
+
+.saf-srv-glass-box p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(244, 246, 249, 0.92);
+}
+
+@media (max-width: 640px) {
+  .saf-srv-hero {
+    min-height: 360px;
+    padding: 108px 0 48px;
+  }
+
+  .saf-srv-glass-box {
+    padding: 14px 16px;
+  }
+
+  .saf-srv-glass-box p {
+    font-size: 0.86rem;
+  }
+}
+
+
+/* ==========================================================================
+   DARK THEME FIXES FOR BRANDS STRIP (#brands) & IMPACT STRIP (Purpose.jsx)
+   ========================================================================== */
+html[data-theme='dark'] .brand-showcase-card {
+  background: rgba(26, 33, 43, 0.94) !important;
+  border: 1px solid rgba(227, 200, 164, 0.24) !important;
+}
+
+html[data-theme='dark'] .brand-card-body {
+  background: rgba(26, 33, 43, 0.96) !important;
+}
+
+html[data-theme='dark'] .brand-card-body h3 {
+  color: #f4f6f9 !important;
+}
+
+html[data-theme='dark'] .brand-card-body p {
+  color: #b4c0ce !important;
+}
+
+html[data-theme='dark'] .pg-brand-link {
+  color: #e3c8a4 !important;
+}
+
+html[data-theme='dark'] .filter-tab {
+  background: rgba(26, 33, 43, 0.88) !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(227, 200, 164, 0.24) !important;
+}
+
+html[data-theme='dark'] .filter-tab.active {
+  background: linear-gradient(135deg, #c5a47e 0%, #a57f52 100%) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+
+html[data-theme='dark'] .unilever-impact-strip {
+  background: rgba(26, 33, 43, 0.9) !important;
+  border: 1px solid rgba(227, 200, 164, 0.24) !important;
+}
+
+html[data-theme='dark'] .unilever-impact-item strong,
+html[data-theme='dark'] .unilever-impact-item strong span {
+  color: #e3c8a4 !important;
+}
+
+html[data-theme='dark'] .unilever-impact-item > span {
+  color: #cbd5e1 !important;
+}
+
+
+/* Refined Lighter Glass Box & Breathing Room for Services Banner */
+.saf-srv-hero {
+  min-height: 470px !important;
+}
+
+.saf-srv-glass-box {
+  max-width: 680px !important;
+  padding: 14px 28px !important;
+  background: rgba(14, 19, 26, 0.36) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+
+/* ==========================================================================
+   MOBILE SLIDING CORE SOLUTIONS & OVERALL MOBILE POLISH (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .wishbon-marquee-outer {
+    overflow: hidden !important;
+    width: 100% !important;
+    touch-action: pan-y;
+  }
+
+  .wishbon-marquee-track {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    width: max-content !important;
+    animation-duration: 24s !important;
+  }
+
+  .saf-sol-card {
+    flex: 0 0 156px !important;
+    width: 156px !important;
+    height: 208px !important;
+  }
+
+  .saf-sol-label {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 10px !important;
+  }
+
+  .saf-sol-label .saf-proj-name-box {
+    padding: 7px 10px !important;
+  }
+
+  .saf-sol-label .saf-proj-name-box h3 {
+    font-size: 0.76rem !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Ensure Our Formulations & Sectors look crisp on mobile */
+  .saf-formu-media {
+    height: 190px !important;
+  }
+
+  .saf-formu-card-title {
+    font-size: 1rem !important;
+  }
+
+  .saf-formu-body {
+    padding: 14px 16px 16px !important;
+    gap: 10px !important;
+  }
+
+  .saf-sector-slide-card {
+    width: 245px !important;
+    padding: 16px !important;
+  }
+
+  .saf-srv-hero-title {
+    font-size: clamp(1.65rem, 7vw, 2.2rem) !important;
+  }
+}
+
+
+/* Video-Like Ken-Burns Photo Slideshow & Box-Free Editorial Text for Services Banner */
+.saf-srv-kenburns {
+  opacity: 0;
+  transform: scale(1);
+  transition: opacity 1.1s ease, transform 5.5s ease-out;
+  will-change: opacity, transform;
+}
+
+.saf-srv-kenburns.active {
+  opacity: 1;
+  transform: scale(1.07);
+}
+
+.saf-srv-lead {
+  margin: 0 0 6px;
+  max-width: 660px;
+  font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+  line-height: 1.6;
+  color: rgba(244, 246, 249, 0.94);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+
+
+/* Crisp Footer Bottom Copyright & Links Alignment */
+.footer.saf-min-footer .saf-navy-copyright {
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.01em;
+}
+
+.footer.saf-min-footer .saf-navy-copyright .footer-bottom-links {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}

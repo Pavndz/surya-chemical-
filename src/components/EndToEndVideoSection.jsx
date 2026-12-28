@@ -17,6 +17,7 @@ export default function EndToEndVideoSection() {
             <video
               src="/assets/bottling-line-video.mp4"
               poster="/assets/bottling-filling.jpg"
+              preload="metadata"
               autoPlay
               loop
               muted

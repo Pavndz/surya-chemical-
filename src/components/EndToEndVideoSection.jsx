@@ -33,8 +33,7 @@ export default function EndToEndVideoSection() {
               TRUSTED SUPPLY.
             </h2>
             <p className="saf-video-p">
-              Formulated and filled at our Govindpura, Bhopal facility — combining eco-safe
-              chemistry with dependable bulk delivery across India.
+              Formulated and filled in Bhopal for dependable pan-India supply.
             </p>
 
             <div className="saf-video-specs saf-video-specs-cards">
@@ -42,21 +41,21 @@ export default function EndToEndVideoSection() {
                 <span className="saf-spec-pill">01</span>
                 <div>
                   <strong>Automated Filling &amp; Sealing</strong>
-                  <small>Precision volume control &amp; leak-proof packaging in every batch</small>
+                  <small>Precision volume &amp; leak-proof sealing</small>
                 </div>
               </div>
               <div className="saf-video-spec-row saf-video-spec-card">
                 <span className="saf-spec-pill">02</span>
                 <div>
                   <strong>Eco-Safe, High-Strength Formulas</strong>
-                  <small>Biodegradable actives built for deep cleaning &amp; surface safety</small>
+                  <small>High-strength, surface-safe formulas</small>
                 </div>
               </div>
               <div className="saf-video-spec-row saf-video-spec-card">
                 <span className="saf-spec-pill">03</span>
                 <div>
                   <strong>Pan-India B2B &amp; Bulk Supply</strong>
-                  <small>Ready for distributors, hotels, hospitals &amp; institutional buyers</small>
+                  <small>Direct B2B, retail &amp; OEM dispatch</small>
                 </div>
               </div>
             </div>

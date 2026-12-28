@@ -60,9 +60,9 @@ export default function Footer() {
             <span>&bull;</span>
             <Link to="/science">Quality</Link>
             <span>&bull;</span>
-            <Link to="/admin">Admin</Link>
-            <span>&bull;</span>
             <span>Bhopal 462023</span>
+            <span>&bull;</span>
+            <Link to="/admin">Admin</Link>
           </div>
         </div>
       </div>

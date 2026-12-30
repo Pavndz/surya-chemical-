@@ -16590,6 +16590,339 @@ html[data-theme='dark'] .catalogue-search::placeholder {
   color: #94a3b8 !important;
 }
 
+/* ==========================================================================
+   INTERACTIVE 360° PRODUCT VIEWER (WARM CREAM STUDIO + DRAG/SWIPE + ZOOM)
+   ========================================================================== */
+.saf-gal-lightbox-img.saf-gal-lightbox-360 {
+  padding: 0 !important;
+}
+
+.product-modal-media.product-modal-media-360 {
+  padding: 0 !important;
+  display: flex !important;
+}
+
+.saf-360-stage {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 360px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: radial-gradient(circle at 50% 44%, #fbf6ee 0%, #efe3d2 100%) !important;
+  overflow: hidden !important;
+  cursor: grab !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  touch-action: pan-y !important;
+  padding: 52px 18px 54px !important;
+}
+
+.saf-gal-lightbox-360 .saf-360-stage {
+  padding: 52px 20px 188px !important;
+}
+
+.saf-360-stage.is-dragging {
+  cursor: grabbing !important;
+}
+
+.saf-360-stage.is-zoomed {
+  cursor: move !important;
+  touch-action: none !important;
+}
+
+.saf-360-top-bar {
+  position: absolute !important;
+  top: 14px !important;
+  left: 14px !important;
+  right: 54px !important;
+  z-index: 6 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  pointer-events: none !important;
+}
+
+.product-modal-media-360 .saf-360-top-bar {
+  top: 48px !important;
+  right: 14px !important;
+}
+
+.saf-360-badge,
+.saf-360-ctrl-btn {
+  pointer-events: auto !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  background: rgba(24, 21, 18, 0.74) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  backdrop-filter: blur(8px) !important;
+  white-space: nowrap !important;
+}
+
+.saf-360-ctrl-btn {
+  cursor: pointer !important;
+}
+
+.saf-360-canvas {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.saf-360-canvas img {
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  transform-style: preserve-3d !important;
+  mix-blend-mode: multiply !important;
+  filter: brightness(1.06) contrast(1.04) saturate(1.03) !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  cursor: zoom-in !important;
+}
+
+.saf-360-stage.is-zoomed .saf-360-canvas img {
+  cursor: move !important;
+}
+
+.saf-360-floor-shadow {
+  width: 44% !important;
+  max-width: 220px !important;
+  height: 16px !important;
+  margin-top: -10px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(ellipse at center, rgba(45, 34, 20, 0.22) 0%, transparent 72%) !important;
+  pointer-events: none !important;
+  transition: transform 0.14s ease-out !important;
+}
+
+.saf-360-bottom-bar {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 14px !important;
+  transform: translateX(-50%) !important;
+  z-index: 6 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 5px 8px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 252, 247, 0.88) !important;
+  border: 1px solid rgba(197, 164, 126, 0.38) !important;
+  box-shadow: 0 8px 22px rgba(24, 20, 14, 0.12) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+.saf-gal-lightbox-360 .saf-360-bottom-bar {
+  bottom: 168px !important;
+}
+
+.saf-360-pill {
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: #3f3428 !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: all 0.2s ease !important;
+}
+
+.saf-360-pill.active,
+.saf-360-pill:hover {
+  background: #a57f52 !important;
+  color: #ffffff !important;
+}
+
+.saf-360-hint {
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  color: #5c4e3e !important;
+  padding: 2px 8px !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 768px) {
+  .saf-360-stage {
+    min-height: 300px !important;
+    padding: 46px 12px 48px !important;
+  }
+
+  .saf-gal-lightbox-360 .saf-360-stage {
+    padding: 46px 12px 195px !important;
+  }
+
+  .saf-gal-lightbox-360 .saf-360-bottom-bar {
+    bottom: 176px !important;
+  }
+
+  .product-modal-media-360 .saf-360-top-bar {
+    top: 44px !important;
+  }
+}
+
+/* ==========================================================================
+   INTERACTIVE PRODUCT ZOOM & PAN TOOLBAR (CLICK / SCROLL / + - / DRAG)
+   ========================================================================== */
+.saf-gal-lightbox-img.saf-gal-lightbox-zoomable,
+.product-modal-media.product-modal-media-zoomable {
+  padding: 0 !important;
+}
+
+.saf-zoom-stage {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 360px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  touch-action: pan-y !important;
+  padding: 18px 20px 155px !important;
+  isolation: auto !important;
+}
+
+.product-modal-media-zoomable .saf-zoom-stage {
+  padding: 44px 16px 54px !important;
+}
+
+.saf-zoom-stage.is-zoomed {
+  touch-action: none !important;
+}
+
+.saf-zoom-inner {
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transform-origin: center center !important;
+  will-change: transform !important;
+  mix-blend-mode: multiply !important;
+  background: transparent !important;
+}
+
+html[data-theme='dark'] .saf-zoom-inner {
+  mix-blend-mode: multiply !important;
+}
+
+.saf-zoom-stage img {
+  width: auto !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  transform: none !important;
+  mix-blend-mode: normal !important;
+  filter: brightness(1.06) contrast(1.04) saturate(1.03) !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+.saf-zoom-toolbar {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 14px !important;
+  transform: translateX(-50%) !important;
+  z-index: 7 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 4px 6px !important;
+  border-radius: 999px !important;
+  background: rgba(24, 21, 18, 0.78) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  backdrop-filter: blur(8px) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2) !important;
+}
+
+.saf-gal-lightbox-zoomable .saf-zoom-toolbar {
+  bottom: 164px !important;
+}
+
+.saf-zoom-btn {
+  border: none !important;
+  background: transparent !important;
+  color: #ffffff !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  padding: 6px 14px !important;
+  min-width: 40px !important;
+  border-radius: 999px !important;
+  cursor: pointer !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  transition: background 0.18s ease, transform 0.15s ease !important;
+}
+
+.saf-zoom-btn:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+
+.saf-zoom-btn.active {
+  background: #a57f52 !important;
+  color: #ffffff !important;
+}
+
+/* Smooth Scrolling, Mobile Overflow Guard & Crisp Modal Experience */
+html,
+body {
+  overflow-x: clip !important;
+  scroll-behavior: smooth !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.saf-gal-lightbox,
+.unilever-story-modal-backdrop {
+  overscroll-behavior: contain !important;
+}
+
+.saf-zoom-stage img,
+.saf-gal-cat-img-wrap img,
+.saf-gal-prod-img-wrap img,
+.saf-formu-media img,
+.brand-card-media img {
+  image-rendering: -webkit-optimize-contrast !important;
+}
+
+@media (max-width: 768px) {
+  .saf-zoom-stage {
+    min-height: 280px !important;
+    padding: 14px 12px 175px !important;
+  }
+
+  .product-modal-media-zoomable .saf-zoom-stage {
+    padding: 40px 12px 52px !important;
+  }
+
+  .saf-gal-lightbox-zoomable .saf-zoom-toolbar {
+    bottom: 174px !important;
+  }
+}
+
 @media (max-width: 768px) {
   .saf-vid-stage {
     padding-top: 0 !important;

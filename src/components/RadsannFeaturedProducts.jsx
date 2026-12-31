@@ -12,7 +12,7 @@ const FEATURED_SNOS = [
   '060', // Hand Care (8 photos)
   '058', // Hand Wash (5 photos)
   '015', // Room Freshener (8 photos)
-  '039', // Naphthalene Balls (4 photos)
+  '013', // Glass Cleaner (3 photos)
 ];
 
 export default function RadsannFeaturedProducts() {

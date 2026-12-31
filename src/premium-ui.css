@@ -17051,6 +17051,153 @@ html[data-theme='dark'] .saf-formu-card:hover {
 }
 
 /* ==========================================================================
+   ROCK-SOLID RESPONSIVE FIXES: MOBILE, TABLET, LAPTOP & DESKTOP
+   ========================================================================== */
+.saf-cat-spotlight {
+  grid-template-columns: 185px minmax(0, 1fr) !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+.saf-cat-spotlight-img {
+  position: relative !important;
+  width: 185px !important;
+  height: 235px !important;
+  max-width: 100% !important;
+  aspect-ratio: auto !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+}
+
+.saf-cat-spotlight-img img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+.saf-gal-cat-card,
+.saf-gal-prod-card,
+.saf-formu-card,
+.brand-showcase-card,
+.saf-b2b-visual-card,
+.saf-cat-spotlight-body {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+@media (max-width: 1024px) {
+  .saf-gal-cat-grid,
+  .saf-gal-prod-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 22px 16px !important;
+  }
+
+  .b2b-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .saf-cat-spotlight {
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-items: center !important;
+    text-align: center !important;
+    gap: 14px !important;
+    padding: 16px 14px !important;
+  }
+
+  .saf-cat-spotlight-img {
+    width: 165px !important;
+    height: 210px !important;
+    margin: 0 auto !important;
+  }
+
+  .saf-gal-cat-grid,
+  .saf-gal-prod-grid,
+  .saf-formu-grid,
+  .brand-showcase-grid,
+  .brand-showcase-grid.brand-grid-balanced {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px 12px !important;
+  }
+
+  .b2b-grid-3 {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 20px !important;
+  }
+
+  .saf-gal-cat-img-wrap,
+  .saf-gal-prod-img-wrap,
+  .saf-gal-prod-img,
+  .saf-formu-media,
+  html[data-theme='dark'] .saf-formu-media,
+  .brand-card-media {
+    width: 100% !important;
+    max-width: 165px !important;
+    height: auto !important;
+    aspect-ratio: 4 / 5 !important;
+    margin: 0 auto !important;
+  }
+
+  .catalogue-controls {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  .catalogue-search,
+  .catalogue-select {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .catalogue-tabs {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding-bottom: 6px !important;
+  }
+
+  .product-modal-media-zoomable .saf-zoom-stage {
+    min-height: 230px !important;
+    max-height: 280px !important;
+    padding: 8px !important;
+  }
+
+  .saf-zoom-stage img {
+    transform: scale(1.12) !important;
+  }
+
+  .saf-gal-lightbox-card {
+    width: 94vw !important;
+    height: min(86vh, 620px) !important;
+  }
+
+  /* Disable heavy full-section backdrop blurs on mobile for smooth 60fps scrolling */
+  .section-stone,
+  .split-showcase,
+  .saf-b2b-visual-card,
+  .saf-cat-spotlight {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* Browser-level offscreen rendering skip for faster initial load & scroll */
+.saf-gal-section,
+.section-stone#brands,
+.b2b-pillars-section,
+.saf-proj-section.saf-formu-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+/* ==========================================================================
    HOME FEATURED PRODUCTS: BORDERLESS FLOATING LOOK + CLEAN ALIGNED DETAILS
    ========================================================================== */
 .saf-formu-card,
@@ -17088,6 +17235,153 @@ html[data-theme='dark'] .saf-formu-card:hover {
 .saf-formu-clean-caption {
   min-height: 36px !important;
   max-width: 240px !important;
+}
+
+/* ==========================================================================
+   ROCK-SOLID RESPONSIVE FIXES: MOBILE, TABLET, LAPTOP & DESKTOP
+   ========================================================================== */
+.saf-cat-spotlight {
+  grid-template-columns: 185px minmax(0, 1fr) !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+.saf-cat-spotlight-img {
+  position: relative !important;
+  width: 185px !important;
+  height: 235px !important;
+  max-width: 100% !important;
+  aspect-ratio: auto !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+}
+
+.saf-cat-spotlight-img img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+.saf-gal-cat-card,
+.saf-gal-prod-card,
+.saf-formu-card,
+.brand-showcase-card,
+.saf-b2b-visual-card,
+.saf-cat-spotlight-body {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+@media (max-width: 1024px) {
+  .saf-gal-cat-grid,
+  .saf-gal-prod-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 22px 16px !important;
+  }
+
+  .b2b-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .saf-cat-spotlight {
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-items: center !important;
+    text-align: center !important;
+    gap: 14px !important;
+    padding: 16px 14px !important;
+  }
+
+  .saf-cat-spotlight-img {
+    width: 165px !important;
+    height: 210px !important;
+    margin: 0 auto !important;
+  }
+
+  .saf-gal-cat-grid,
+  .saf-gal-prod-grid,
+  .saf-formu-grid,
+  .brand-showcase-grid,
+  .brand-showcase-grid.brand-grid-balanced {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px 12px !important;
+  }
+
+  .b2b-grid-3 {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 20px !important;
+  }
+
+  .saf-gal-cat-img-wrap,
+  .saf-gal-prod-img-wrap,
+  .saf-gal-prod-img,
+  .saf-formu-media,
+  html[data-theme='dark'] .saf-formu-media,
+  .brand-card-media {
+    width: 100% !important;
+    max-width: 165px !important;
+    height: auto !important;
+    aspect-ratio: 4 / 5 !important;
+    margin: 0 auto !important;
+  }
+
+  .catalogue-controls {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  .catalogue-search,
+  .catalogue-select {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .catalogue-tabs {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding-bottom: 6px !important;
+  }
+
+  .product-modal-media-zoomable .saf-zoom-stage {
+    min-height: 230px !important;
+    max-height: 280px !important;
+    padding: 8px !important;
+  }
+
+  .saf-zoom-stage img {
+    transform: scale(1.12) !important;
+  }
+
+  .saf-gal-lightbox-card {
+    width: 94vw !important;
+    height: min(86vh, 620px) !important;
+  }
+
+  /* Disable heavy full-section backdrop blurs on mobile for smooth 60fps scrolling */
+  .section-stone,
+  .split-showcase,
+  .saf-b2b-visual-card,
+  .saf-cat-spotlight {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* Browser-level offscreen rendering skip for faster initial load & scroll */
+.saf-gal-section,
+.section-stone#brands,
+.b2b-pillars-section,
+.saf-proj-section.saf-formu-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
 }
 
 @media (max-width: 768px) {

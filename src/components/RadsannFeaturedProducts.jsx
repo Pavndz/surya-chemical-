@@ -163,7 +163,7 @@ export default function RadsannFeaturedProducts() {
             >
               <div className="saf-formu-media">
                 {prod.thumb ? (
-                  <img src={prod.thumb} alt={prod.name} loading="lazy" />
+                  <img src={prod.thumb} alt={prod.name} loading="lazy" decoding="async" />
                 ) : (
                   <div className="saf-gal-prod-placeholder">
                     <span>{prod.brand}</span>

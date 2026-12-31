@@ -93,7 +93,7 @@ export default function BrandsStrip() {
                 key={brand.name}
               >
                 <div className="brand-card-media">
-                  <img src={photo} alt={brand.name} />
+                  <img src={photo} alt={brand.name} loading="lazy" decoding="async" />
                   <div className="brand-card-scrim" />
                   <span className="brand-card-count">{countLabel}</span>
                 </div>
